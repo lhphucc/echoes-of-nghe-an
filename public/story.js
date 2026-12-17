@@ -269,7 +269,7 @@
       if (audio.paused) {
         audio.play().catch(() => {
           status.hidden = false;
-          status.textContent = 'Browser prevented audio start—click play again or check audio output.';
+          status.textContent = 'Browser prevented audio start - click play again or check audio output.';
         });
       } else {
         audio.pause();
@@ -355,7 +355,7 @@
       en: {
         nhan: {
           curve: [0.35, 0.72, 0.65, 0.42, 0.56, 0.48],
-          text: '<strong>Syllable emphasis (“Những lời”):</strong> Spoken Nghệ Tĩnh inflection anchors the opening words gently on breath before gliding upward—if the dialect consonant softens, the phrase loses its folk character.'
+          text: '<strong>Syllable emphasis (“Những lời”):</strong> Spoken Nghệ Tĩnh inflection anchors the opening words gently on breath before gliding upward - if the dialect consonant softens, the phrase loses its folk character.'
         },
         bridge: {
           curve: [0.46, 0.62, 0.86, 0.84, 0.76, 0.62],
@@ -367,13 +367,13 @@
         },
         luyen: {
           curve: [0.42, 0.78, 0.54, 0.8, 0.46, 0.32],
-          text: '<strong>Closing vocal turn (“ơ lòng”):</strong> At the end of a verse line, the voice turns downward and holds steady resonance—the exact sustain Trần Văn Hồng instructs the chorus never to rush.'
+          text: '<strong>Closing vocal turn (“ơ lòng”):</strong> At the end of a verse line, the voice turns downward and holds steady resonance - the exact sustain Trần Văn Hồng instructs the chorus never to rush.'
         }
       },
       vi: {
         nhan: {
           curve: [0.35, 0.72, 0.65, 0.42, 0.56, 0.48],
-          text: '<strong>Nhấn nhá (“Những lời”):</strong> Độ nhấn đặc trưng Xứ Nghệ neo chắc những tiếng đầu trên cột hơi trước khi luyến cao—nếu hát lướt nhạt đi, câu ví sẽ mất ngay chất dân gian bản địa.'
+          text: '<strong>Nhấn nhá (“Những lời”):</strong> Độ nhấn đặc trưng Xứ Nghệ neo chắc những tiếng đầu trên cột hơi trước khi luyến cao - nếu hát lướt nhạt đi, câu ví sẽ mất ngay chất dân gian bản địa.'
         },
         bridge: {
           curve: [0.46, 0.62, 0.86, 0.84, 0.76, 0.62],
@@ -385,7 +385,7 @@
         },
         luyen: {
           curve: [0.42, 0.78, 0.54, 0.8, 0.46, 0.32],
-          text: '<strong>Luyến láy cuối câu (“ơ lòng”):</strong> Vào cuối khổ hát, giọng thả xuống nhẹ rồi giữ độ ngân đều—chính điểm ngân mà Nghệ nhân Trần Văn Hồng luôn nhắc cả lớp không được vội quay nhịp.'
+          text: '<strong>Luyến láy cuối câu (“ơ lòng”):</strong> Vào cuối khổ hát, giọng thả xuống nhẹ rồi giữ độ ngân đều - chính điểm ngân mà Nghệ nhân Trần Văn Hồng luôn nhắc cả lớp không được vội quay nhịp.'
         }
       }
     };

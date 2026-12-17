@@ -9,15 +9,15 @@ const TEXT={
     credit:'Ví, Giặm Nghệ Tĩnh · Lyrics by Meritorious Artisan Trần Văn Hồng',
     original:'Original',
     karaoke:'Karaoke',
-    karaokeTip:'Reduce center lead vocals',
+    karaokeTip:'Instrumental accompaniment',
     intro:'INSTRUMENTAL INTRO',
     interlude:'INTERLUDE',
     outro:'OUTRO',
     options:'Options',
     syncBtn:'Sync lyrics timing',
     saveMp3:'Save karaoke MP3',
-    noteOrig:'Karaoke reduces stereo center vocals; light guide vocals may remain.',
-    noteKar:'Instrumental accompaniment with center-channel vocal reduction; faint guide vocals may remain.',
+    noteOrig:'Switch to Karaoke to practise with instrumental accompaniment.',
+    noteKar:'Instrumental accompaniment without lead vocals.',
     play:'Play',
     pause:'Pause',
     playPause:'Play / Pause',
@@ -31,7 +31,7 @@ const TEXT={
     muteTip:'Mute',
     volTip:'Volume',
     toastPlayErr:'Audio playback blocked. Press Play again.',
-    toastKaraoke:'Karaoke · reduced lead vocals',
+    toastKaraoke:'Karaoke · instrumental accompaniment',
     toastOriginal:'Original field track',
     toastSwitchErr:'Unable to switch track. Press Play again.',
     toastFollowOn:'Auto-scroll enabled',
@@ -64,15 +64,15 @@ const TEXT={
     credit:'Ví, Giặm Nghệ Tĩnh · Soạn lời: Nghệ nhân Ưu tú Trần Văn Hồng',
     original:'Bản gốc',
     karaoke:'Karaoke',
-    karaokeTip:'Giảm giọng hát trung tâm',
+    karaokeTip:'Nhạc đệm không lời',
     intro:'NHẠC DẠO',
     interlude:'NHẠC CHUYỂN KHỔ',
     outro:'NHẠC KẾT',
     options:'Tùy chọn',
     syncBtn:'Căn thời gian lời',
     saveMp3:'Lưu MP3 karaoke',
-    noteOrig:'Karaoke giảm giọng trung tâm stereo; có thể còn giọng hát.',
-    noteKar:'Nhạc nền giảm giọng bằng khử kênh giữa; có thể còn giọng hát và bè.',
+    noteOrig:'Chuyển sang Karaoke để luyện hát cùng nhạc đệm không lời.',
+    noteKar:'Nhạc đệm không lời để luyện hát.',
     play:'Phát',
     pause:'Tạm dừng',
     playPause:'Phát / Dừng',
@@ -86,7 +86,7 @@ const TEXT={
     muteTip:'Tắt tiếng',
     volTip:'Âm lượng',
     toastPlayErr:'Không phát được audio. Hãy bấm Phát lại.',
-    toastKaraoke:'Karaoke · giảm giọng hát',
+    toastKaraoke:'Karaoke · nhạc không lời',
     toastOriginal:'Bản thu gốc',
     toastSwitchErr:'Không thể chuyển bản nhạc. Hãy bấm Phát lại.',
     toastFollowOn:'Đã bật tự cuộn',
@@ -158,7 +158,7 @@ window.addEventListener('message',e=>{
 const storageKey='bac-ve-tham-que-huong-lyrics-v4-delay-500ms';
 try{const s=JSON.parse(localStorage.getItem(storageKey)||'null');if(s&&s.times?.length===data.length&&s.times.every(Number.isFinite)){times=s.times;offset=Number(s.offset)||0}}catch(e){}
 function save(){try{localStorage.setItem(storageKey,JSON.stringify({times,offset}))}catch(e){}}
-function audioURL(m){return m==='original'?'audio/original.mp3':'audio/karaoke.mp3'}
+function audioURL(m){return m==='original'?'audio/original.mp3':'audio/karaoke.mp3?v=instrumental-20261217'}
 function notify(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2700)}
 function fmt(t){t=Math.max(0,Math.floor(Number(t)||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 function dur(){return Number.isFinite(a.duration)&&a.duration>0?a.duration:240}

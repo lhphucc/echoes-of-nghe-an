@@ -142,7 +142,7 @@
         await audio.play();
         heroPlaying = true;
         btn.setAttribute('aria-pressed', 'true');
-        label.textContent = 'Playing — Vinh Phú Club Opening (Pause)';
+        label.textContent = 'Playing - Vinh Phú Club Opening (Pause)';
       } else {
         audio.pause();
         heroPlaying = false;
@@ -162,7 +162,7 @@
   const TOK_INFO = {
     nhan: {
       curve: [0.35, 0.72, 0.65, 0.42, 0.56, 0.48],
-      label: '<strong>Nhấn nhá (Syllable emphasis):</strong> Spoken Nghệ Tĩnh weight locks “Những lời” gently on breath before gliding upward—if a learner flattens dialect consonants, the line loses its folk gravity.'
+      label: '<strong>Nhấn nhá (Syllable emphasis):</strong> Spoken Nghệ Tĩnh weight locks “Những lời” gently on breath before gliding upward - if a learner flattens dialect consonants, the line loses its folk gravity.'
     },
     bridge: {
       curve: [0.46, 0.62, 0.86, 0.84, 0.76, 0.62],
@@ -170,7 +170,7 @@
     },
     tone: {
       curve: [0.68, 0.34, 0.24, 0.40, 0.52, 0.48],
-      label: '<strong>Dấu nặng tonal anchor (“dạy”):</strong> Falling dialect depth drops smoothly to the chest floor—artisans stop singers whenever they bounce past this syllable too fast.'
+      label: '<strong>Dấu nặng tonal anchor (“dạy”):</strong> Falling dialect depth drops smoothly to the chest floor - artisans stop singers whenever they bounce past this syllable too fast.'
     },
     luyen: {
       curve: [0.42, 0.78, 0.54, 0.80, 0.46, 0.32],
@@ -336,7 +336,7 @@
             if (recStream) recStream.getTracks().forEach((t) => t.stop());
             if (micRaf) cancelAnimationFrame(micRaf);
             drawIdleScope();
-            micStatus.textContent = 'Local vocal take captured — listen back below';
+            micStatus.textContent = 'Local vocal take captured - listen back below';
           };
 
           recorder.start();

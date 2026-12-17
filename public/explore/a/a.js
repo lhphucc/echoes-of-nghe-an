@@ -147,13 +147,13 @@
         }
         await audio.play();
         toggleBtn.setAttribute('aria-pressed', 'true');
-        labelEl.textContent = 'Playing — Vinh Phú Hall chorus';
+        labelEl.textContent = 'Playing - Vinh Phú Hall chorus';
         scrub.disabled = false;
         drawWave(true);
       } else {
         audio.pause();
         toggleBtn.setAttribute('aria-pressed', 'false');
-        labelEl.textContent = 'Paused — resume Vinh Phú Hall chorus';
+        labelEl.textContent = 'Paused - resume Vinh Phú Hall chorus';
         if (rafId) cancelAnimationFrame(rafId);
         drawWave(false);
       }
@@ -161,7 +161,7 @@
 
     audio.addEventListener('ended', () => {
       toggleBtn.setAttribute('aria-pressed', 'false');
-      labelEl.textContent = 'Listen again — Vinh Phú Hall chorus';
+      labelEl.textContent = 'Listen again - Vinh Phú Hall chorus';
       if (rafId) cancelAnimationFrame(rafId);
       drawWave(false);
     });
