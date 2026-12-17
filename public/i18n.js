@@ -16,7 +16,7 @@
     'nav.backFeature': '← Quay lại bài báo',
     'badge.feature': 'Bài chuyên đề Rewind',
     'meta.edited': 'Cập nhật lúc',
-    'meta.time': '17 Thg 12 2026 · 23:52 ICT',
+    'meta.time': '18 Thg 12 2026 · 00:01 ICT',
 
     // Hero
     'hero.eyebrow': 'Phường Vinh Phú, Nghệ An · Di sản UNESCO 2014',
@@ -35,6 +35,12 @@
     'idx.2': '<em>02</em><span>Dải ảnh: 12 khoảnh khắc tại hội trường</span>',
     'idx.3': '<em>03</em><span>Lớp học: 3 bước truyền dạy &amp; luyến láy</span>',
     'idx.4': '<em>04</em><span>Tương lai: Trường Thái Hòa &amp; Khảo sát</span>',
+
+    // Full documentary
+    'doc.eyebrow': 'Xem phim · 6:03',
+    'doc.title': 'Bên trong thế giới <em>Ví Giặm</em>',
+    'doc.intro': 'Xem trọn bộ phim, từ những cảnh sinh hoạt tại hội trường đến cuộc trò chuyện với các nghệ nhân đang gìn giữ và truyền dạy những làn điệu quê hương.',
+    'doc.caption': 'Phim đầy đủ · 6 phút 3 giây · Âm thanh gốc',
 
     // Prologue
     'pro.eyebrow': 'Mở đầu · Phòng tập hát',

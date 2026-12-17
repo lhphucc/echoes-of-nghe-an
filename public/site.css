@@ -1446,6 +1446,9 @@ html:not(.js) .step-panels .step-panel[hidden] { display: block !important; marg
   background: #1a1f28;
   box-shadow: 0 16px 34px rgba(23, 27, 36, 0.12);
 }
+.documentary-feature { max-width: 1120px; margin-inline: auto; }
+.documentary-feature video { display: block; height: auto; }
+.documentary-feature figcaption { margin-top: 0.85rem; }
 .sacrifices-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
