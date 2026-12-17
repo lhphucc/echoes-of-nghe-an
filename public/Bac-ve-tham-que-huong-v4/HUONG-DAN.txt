@@ -1,0 +1,5 @@
+V4 — phiên bản nhúng bài báo web.
+Tất cả 38 mốc bắt đầu và kết thúc lời từ V3 đã được cộng đúng 0,50 giây. Tiến độ màu từng câu giữ nguyên, dịch cùng mốc.
+Mở index.html trực tiếp hoặc deploy toàn bộ thư mục. Không di chuyển riêng HTML vì nó dùng audio và JS tương đối.
+Có thể nhúng bằng iframe (xem NHUNG.html). Tùy chọn nâng cao nằm dưới trình phát.
+Karaoke giảm giọng trung tâm stereo, không phải stem AI.

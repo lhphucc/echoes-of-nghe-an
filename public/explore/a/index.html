@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direction A: Nocturne in the Club Hall — Echoes of Nghệ An</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/fonts/editorial-fonts.css">
+  <link rel="stylesheet" href="../../assets/fonts/explore-fonts.css">
+  <link rel="stylesheet" href="../../vendor/lenis.css">
+  <link rel="stylesheet" href="a.css">
+  <script defer src="../../vendor/gsap.min.js"></script>
+  <script defer src="../../vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../../vendor/lenis.min.js"></script>
+  <script defer src="a.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#scene-hall">Skip to story</a>
+  <div class="cinema-progress" aria-hidden="true"><span data-progress-bar></span></div>
+
+  <header class="cinema-header" data-cinema-header>
+    <div class="header-left">
+      <a class="brand-link" href="../" aria-label="Back to all three art directions">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Echoes of Nghệ An</span>
+      </a>
+      <nav class="dir-switch" aria-label="Switch art direction prototype">
+        <a class="is-current" href="./" aria-current="page">A · Cinema</a>
+        <a href="../b/">B · Broadsheet</a>
+        <a href="../c/">C · Songbook</a>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <a class="rollback-link" href="../../">Existing version</a>
+      <p class="last-edited">
+        <span>Last edited</span>
+        <time datetime="2026-12-17T18:10:00+07:00">17 Dec 2026 · 18:10 ICT</time>
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- SCENE 1: FULL-VIEWPORT DOCUMENTARY CINEMA HERO -->
+    <section class="cinema-hero" aria-labelledby="hero-headline">
+      <div class="cinema-stage" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="../../assets/hero-chorus-poster.jpg">
+          <source src="../../assets/hero-chorus-1440.mp4" type="video/mp4">
+        </video>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-overlay">
+        <div class="hero-top-meta">
+          <span>Vinh Phú Ward, Nghệ An</span>
+          <span>UNESCO Intangible Heritage (2014)</span>
+        </div>
+
+        <div class="hero-lower-third">
+          <h1 id="hero-headline" class="cinema-title">The Untold Fight for <span class="no-wrap">Ví Giặm</span></h1>
+          <p class="cinema-deck">Beyond bright festival stages, older neighborhood residents and dedicated artisans meet in quiet district halls each week, asking who will carry Nghệ Tĩnh’s folk melodies when their benches empty.</p>
+
+          <div class="sound-curtain" data-cinema-audio>
+            <audio preload="metadata" src="../../assets/opening.mp3" aria-label="Fourteen-second recording from Vinh Phú club hall"></audio>
+            <button type="button" class="sound-trigger" aria-pressed="false" data-audio-toggle>
+              <span class="trigger-mark" aria-hidden="true">
+                <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>
+              </span>
+              <span class="trigger-label" data-audio-label>Listen before continuing — Vinh Phú Hall chorus</span>
+            </button>
+
+            <div class="sound-meter" aria-hidden="true">
+              <canvas class="sound-wave" width="380" height="32"></canvas>
+            </div>
+
+            <div class="sound-time">
+              <input class="sound-scrub" type="range" min="0" max="14" step="0.05" value="0" aria-label="Seek opening rehearsal recording" disabled>
+              <span class="timecode" data-timecode>00:00 / 00:14</span>
+            </div>
+          </div>
+
+          <a class="scroll-cue" href="#scene-hall">
+            <span>Enter the rehearsal hall</span>
+            <span class="cue-line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: INSIDE VINH PHÚ HALL & THIẾU TÁ QNCN LÊ TIẾN HUY -->
+    <section class="cinema-scene scene-hall" id="scene-hall" aria-labelledby="scene-hall-title">
+      <div class="cinema-frame wide-pan">
+        <figure class="pan-figure" data-cinema-reveal>
+          <a href="../../assets/club-hall-panorama.jpg" data-lightbox-img data-caption="Vinh Phú Ward Ví Giặm Folk Singing Club gathering after dusk with printed verse sheets across three long wooden tables.">
+            <img src="../../assets/club-hall-panorama.jpg" width="1276" height="956" alt="Panoramic view inside Vinh Phú Ward hall with club elders holding printed sheets" decoding="async">
+          </a>
+          <figcaption class="plate-caption">
+            <span class="caption-index">Frame 01</span>
+            <span>Vinh Phú Ward community hall. Nearly every wooden chair along the center aisle holds gray-haired neighbors reading loose lyrical copies after work hours.</span>
+          </figcaption>
+        </figure>
+
+        <div class="narrative-column" data-cinema-reveal>
+          <p class="scene-chapter">Scene I · The Passing Question</p>
+          <h2 id="scene-hall-title" class="scene-heading">A room full of voices, and quiet chairs behind them</h2>
+          <p>Inside the Vinh Phú Ward Ví Giặm Folk Singing Club, residents gather each week to rehearse the unmetered work songs (<em>ví</em>) and rhythmic conversational verse (<em>giặm</em>) born along the Lam River across Nghệ An and Hà Tĩnh.</p>
+          <p>More than a decade after UNESCO inscribed the tradition in 2014, formal festivals still fill outdoor squares. Inside the neighborhood room where transmission actually happens, however, younger faces remain scarce.</p>
+          <figure class="inline-inset">
+            <a href="../../assets/club-table-mix.jpg" data-lightbox-img data-caption="Two generations seated across the Vinh Phú table during rehearsal while elders carry the main refrain.">
+              <img src="../../assets/club-table-mix.jpg" width="1400" height="788" alt="Elders in crimson and green holding printed lyric sheets during rehearsal" decoding="async">
+            </a>
+            <figcaption>Front-row members sustain the melody without accompaniment while a handful of visiting students follow at the side table.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- CINEMA INTERVIEW SEQUENCE: LÊ TIẾN HUY & TRẦN VĂN HỒNG -->
+      <div class="interview-sequence">
+        <div class="sequence-lead">
+          <div class="portrait-reel" data-cinema-reveal>
+            <div class="video-shell">
+              <video controls playsinline preload="metadata" poster="../../assets/huy-portrait-dji.jpg" aria-label="Interview excerpt with Major and Meritorious Artisan Lê Tiến Huy">
+                <source src="../../assets/huy-stakes.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="../../assets/huy-stakes.vtt" default>
+              </video>
+            </div>
+            <p class="reel-note">0:24 Field Interview (Subtitled) · Thiếu tá QNCN, Nghệ nhân Ưu tú Lê Tiến Huy, recorded during daytime reporting in Nghệ An.</p>
+          </div>
+
+          <div class="testimony-column" data-cinema-reveal>
+            <p class="subject-label">Subject 01 · Born 1974, Đô Lương District, Nghệ An</p>
+            <h3 class="subject-name">Thiếu tá QNCN, Nghệ nhân Ưu tú Lê Tiến Huy</h3>
+            <p class="subject-role">Professional military serviceman &amp; Meritorious Artisan dedicated to preserving and teaching Ví, Giặm Nghệ Tĩnh</p>
+            <blockquote class="cinema-quote">
+              <p>“Getting the younger generation to truly love and feel passionate about a hometown folk genre like Ví Giặm is extremely difficult. It demands that those of us who teach and promote it constantly find new ways to make young people know, enjoy and connect with these melodies.”</p>
+            </blockquote>
+            <p class="testimony-body">Between regular military duties and weekend journeys across villages, schools, and barracks, Huy shapes witty exchanges and familiar imagery so young listeners recognize Ví Giặm as living humor and affection rather than museum solemnity.</p>
+          </div>
+        </div>
+
+        <!-- COUNTERPOINT: ARTISAN TRẦN VĂN HỒNG + FORMER LEARNER TESTIMONY -->
+        <div class="counterpoint-strip">
+          <figure class="counter-photo" data-cinema-reveal>
+            <a href="../../assets/hong-portrait-mic.jpg" data-lightbox-img data-caption="Meritorious Artisan Trần Văn Hồng leading evening club rehearsal at Vinh Phú Ward.">
+              <img src="../../assets/hong-portrait-mic.jpg" width="1200" height="900" alt="Meritorious Artisan Trần Văn Hồng in white polo shirt holding a wireless microphone" decoding="async">
+            </a>
+            <figcaption>
+              <strong>Nghệ nhân Ưu tú Trần Văn Hồng</strong> — longtime artisan, composer of <cite lang="vi">Bác về thăm quê hương</cite>, and mentor seen coaching both neighborhood elders in Vinh Phú Ward and primary pupils at Thái Hòa.
+            </figcaption>
+          </figure>
+
+          <figure class="counter-photo" data-cinema-reveal>
+            <a href="../../assets/hong-coaching-table.jpg" data-lightbox-img data-caption="Trần Văn Hồng leans in closely at the table to guide visiting university students through local intonation.">
+              <img src="../../assets/hong-coaching-table.jpg" width="1276" height="956" alt="Trần Văn Hồng guiding college visitors word by word over printed lyric sheets" decoding="async">
+            </a>
+            <figcaption>
+              Close table-side instruction: tracing syllable turns alongside visiting university learners so local accent and pitch land together.
+            </figcaption>
+          </figure>
+
+          <aside class="written-witness" data-cinema-reveal>
+            <p class="subject-label">Written Field Account · Former Learner</p>
+            <blockquote class="cinema-quote cinema-quote--compact">
+              <p>“Young people today are more exposed to modern music, while opportunities to experience Ví Giặm remain limited. If it were introduced in more familiar and innovative ways, I believe more young people would grow to love it.”</p>
+              <footer>— Former Ví Giặm learner, now studying at the Ho Chi Minh City Conservatory of Music</footer>
+            </blockquote>
+            <p class="witness-note">Documented in written interviews; preserved as a voice from the next generation without misattributing another speaker’s photograph.</p>
+          </aside>
+        </div>
+      </div>
+
+      <footer class="proto-footer">
+        <span>Direction A Prototype Complete (Hero + Scene 1) · Ready for Creative Direction Review</span>
+        <div class="proto-next">
+          <a href="../b/">Next: Inspect Direction B (Broadsheet) →</a>
+          <a href="../c/">Or Direction C (Songbook) →</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="cinema-lightbox" aria-label="Full-resolution documentary frame">
+    <button type="button" class="lb-close" data-lb-close aria-label="Close frame">Close ✕</button>
+    <figure class="lb-figure">
+      <img src="../../assets/club-hall-panorama.jpg" alt="">
+      <figcaption data-lb-caption></figcaption>
+    </figure>
+  </dialog>
+</body>
+</html>

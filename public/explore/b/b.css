@@ -1,0 +1,553 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --paper: #f9f6ee;
+  --paper-tint: #f2ede1;
+  --ink: #141311;
+  --ink-muted: #524d45;
+  --rule: rgba(20, 19, 17, 0.16);
+  --rule-heavy: #141311;
+  --oxblood: #7c1f18;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 19px;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+}
+.skip-link:focus { left: 16px; z-index: 200; }
+
+.sheet-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 90;
+  pointer-events: none;
+}
+.sheet-rail span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--oxblood);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.sheet-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+/* ==================== BROADSHEET MASTHEAD ==================== */
+.sheet-masthead {
+  border-bottom: 2px solid var(--rule-heavy);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 70;
+}
+
+.masthead-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding-block: 14px;
+}
+
+.masthead-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.hub-back {
+  color: var(--ink);
+  text-decoration: none;
+}
+.hub-back:hover { text-decoration: underline; }
+
+.masthead-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(1rem, 1.5vw, 1.32rem);
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  color: var(--ink);
+  text-align: center;
+}
+
+.masthead-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 18px;
+}
+
+.dir-switch {
+  display: inline-flex;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+}
+.dir-switch a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+}
+.dir-switch a.is-current {
+  color: var(--ink);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.last-edited {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.last-edited time {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ==================== FRONT PAGE HERO ==================== */
+.front-page {
+  padding-top: clamp(28px, 3.6vw, 48px);
+  padding-bottom: clamp(44px, 5vw, 72px);
+  border-bottom: 1px solid var(--rule-heavy);
+}
+
+.front-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 0.72fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  padding-bottom: clamp(24px, 3vw, 38px);
+}
+
+.dateline-kicker {
+  margin: 0 0 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.broadsheet-title {
+  margin: 0 0 16px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 5.9vw, 5.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.broadsheet-deck {
+  margin: 0 0 24px;
+  max-width: 54ch;
+  font-size: clamp(1.08rem, 1.4vw, 1.24rem);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* Editorial Rectangular Field-Audio Tape */
+.tape-strip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--rule-heavy);
+  border-bottom: 1px solid var(--rule-heavy);
+  background: var(--paper-tint);
+}
+.tape-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tape-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 10px;
+  transition: background-color 160ms ease;
+}
+.tape-btn:hover .tape-glyph,
+.tape-btn[aria-pressed="true"] .tape-glyph {
+  background: var(--oxblood);
+}
+.tape-track { flex: 1; display: flex; align-items: center; }
+.tape-range {
+  width: 100%;
+  accent-color: var(--oxblood);
+  cursor: pointer;
+}
+.tape-clock {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* Folio Side Ledger (No Box Shadows, Pure Rules) */
+.front-folio {
+  border-left: 1px solid var(--rule);
+  padding-left: clamp(20px, 3vw, 34px);
+}
+.folio-item {
+  padding-bottom: 13px;
+  margin-bottom: 13px;
+  border-bottom: 1px solid var(--rule);
+}
+.folio-item--last { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.folio-label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+.folio-item p {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.folio-item a {
+  color: var(--oxblood);
+  text-decoration: none;
+  font-weight: 500;
+}
+.folio-item a:hover { text-decoration: underline; }
+
+/* Broadsheet Hero Photograph */
+.front-plate {
+  margin: 0;
+}
+.front-plate img,
+.spread-main img,
+.spread-side img,
+.portrait-frame img,
+.secondary-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+.front-plate figcaption {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  max-width: 82ch;
+}
+.front-plate figcaption strong { color: var(--ink); }
+
+/* ==================== SCENE 2: COLUMN ESSAY & PORTRAITS ==================== */
+.broadsheet-story {
+  padding-top: clamp(48px, 6vw, 84px);
+  padding-bottom: 56px;
+}
+
+.prose-column {
+  max-width: 62ch;
+  margin: 0 auto clamp(48px, 6vw, 76px);
+}
+
+.editorial-subhead {
+  margin: 0 0 24px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.85rem, 2.9vw, 2.55rem);
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.prose-column p {
+  margin: 0 0 22px;
+}
+
+.drop-cap::first-letter {
+  float: left;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 4.1rem;
+  line-height: 0.82;
+  padding-right: 12px;
+  padding-top: 6px;
+  color: var(--ink);
+}
+
+/* Broadsheet Photographic Spread */
+.photo-spread {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: end;
+  padding: clamp(28px, 4vw, 44px) 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+.photo-spread figure { margin: 0; }
+.photo-spread figcaption {
+  margin-top: 10px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.photo-spread figcaption strong { color: var(--ink); }
+
+/* Dual Unboxed Portrait Comparison */
+.portraits-rule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 4.4vw, 60px);
+  align-items: start;
+}
+
+.portrait-col--right {
+  border-left: 1px solid var(--rule);
+  padding-left: clamp(28px, 4.4vw, 60px);
+}
+
+.col-index {
+  margin: 0 0 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+.portrait-frame, .secondary-plate { margin: 0 0 22px; }
+.portrait-frame figcaption, .secondary-plate figcaption, .clip-caption {
+  margin-top: 8px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.col-title {
+  margin: 0 0 12px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.portrait-col > p {
+  margin: 0 0 20px;
+  font-size: 1.02rem;
+}
+
+.newspaper-quote {
+  margin: 24px 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule-heavy);
+  border-bottom: 1px solid var(--rule-heavy);
+}
+.newspaper-quote p {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.24rem;
+  line-height: 1.44;
+  color: var(--ink);
+}
+
+.inline-clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+
+/* Written Witness Strip */
+.witness-strip {
+  margin-top: clamp(44px, 5.5vw, 72px);
+  padding: 28px 0;
+  border-top: 2px solid var(--rule-heavy);
+  border-bottom: 1px solid var(--rule-heavy);
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: baseline;
+}
+.witness-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+.witness-quote { margin: 0; }
+.witness-quote p {
+  margin: 0 0 10px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.22rem, 1.7vw, 1.5rem);
+  line-height: 1.42;
+  color: var(--ink);
+}
+.witness-quote footer {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.sheet-footer {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.footer-links { display: flex; gap: 22px; }
+.footer-links a { color: var(--ink); text-decoration: none; }
+.footer-links a:hover { color: var(--oxblood); text-decoration: underline; }
+
+/* PHOTO MODAL */
+.photo-modal {
+  max-width: min(92vw, 1140px);
+  border: 1px solid var(--ink);
+  padding: 18px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.photo-modal::backdrop { background: rgba(20, 19, 17, 0.78); }
+.modal-close {
+  display: block;
+  margin-left: auto;
+  margin-bottom: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  padding: 6px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+}
+.modal-figure { margin: 0; }
+.modal-figure img {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+}
+.modal-figure figcaption {
+  margin-top: 10px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+/* ==================== MOBILE ==================== */
+@media (max-width: 920px) {
+  .sheet-wrap {
+    padding-inline: 18px;
+  }
+  .masthead-top {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-block: 10px;
+  }
+  .masthead-section span, .dir-switch { display: none; }
+  .masthead-section {
+    justify-content: space-between;
+  }
+  .masthead-title {
+    text-align: left;
+    font-size: 0.96rem;
+    letter-spacing: 0.1em;
+  }
+  .masthead-right {
+    justify-content: flex-start;
+  }
+  .last-edited {
+    white-space: normal;
+    font-size: 10.5px;
+  }
+  .broadsheet-title {
+    font-size: clamp(2.45rem, 11vw, 3.6rem);
+    overflow-wrap: break-word;
+  }
+  .front-grid, .photo-spread, .portraits-rule-grid, .witness-strip {
+    grid-template-columns: 1fr;
+  }
+  .front-folio, .portrait-col--right {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+  }
+  .tape-strip {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+  .tape-btn {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.35;
+  }
+  .tape-track { width: 100%; }
+  .sheet-footer { flex-direction: column; align-items: flex-start; }
+}

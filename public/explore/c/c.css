@@ -1,0 +1,540 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --parchment: #ede6d8;
+  --parchment-deep: #e2d8c5;
+  --ink: #191715;
+  --ink-soft: #564f46;
+  --cinnabar: #9d271e;
+  --studio: #181513;
+  --studio-ink: #f1ead9;
+  --studio-soft: rgba(241, 234, 217, 0.74);
+  --rule-dark: rgba(25, 23, 21, 0.16);
+  --rule-light: rgba(241, 234, 217, 0.16);
+}
+
+html {
+  background: var(--parchment);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 12px;
+  background: var(--ink);
+  color: var(--parchment);
+  padding: 8px 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+}
+.skip-link:focus { left: 16px; z-index: 200; }
+
+.score-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 90;
+  pointer-events: none;
+}
+.score-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cinnabar);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.score-wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 4vw, 54px);
+}
+
+/* ==================== HEADER ==================== */
+.songbook-head {
+  position: relative;
+  z-index: 60;
+  border-bottom: 1px solid var(--rule-dark);
+  background: var(--parchment);
+}
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-block: 14px;
+}
+.head-left, .head-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.back-hub, .back-existing {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.back-hub:hover, .back-existing:hover { color: var(--cinnabar); text-decoration: underline; }
+
+.score-code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.dir-switch {
+  display: inline-flex;
+  gap: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+}
+.dir-switch a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 4px 8px;
+}
+.dir-switch a.is-current {
+  background: var(--ink);
+  color: var(--parchment);
+}
+
+.last-edited {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.last-edited time { color: var(--ink); font-weight: 500; }
+
+/* ==================== INTERACTIVE CANVAS HERO ==================== */
+.songbook-hero {
+  position: relative;
+  min-height: calc(100svh - 50px);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  padding-bottom: clamp(22px, 3vw, 34px);
+}
+
+.songbook-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-stage-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(20px, 2.8vw, 36px);
+}
+
+.hero-statement {
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.region-meta {
+  margin: 0 0 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cinnabar);
+}
+
+.songbook-title {
+  margin: 0 0 14px;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.8rem, 5.4vw, 4.9rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.songbook-lead {
+  margin: 0 auto 20px;
+  max-width: 58ch;
+  font-size: clamp(0.98rem, 1.2vw, 1.06rem);
+  line-height: 1.56;
+  color: var(--ink-soft);
+}
+
+.resonance-bar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.play-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--parchment);
+  padding: 11px 20px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.play-pill:hover,
+.play-pill[aria-pressed="true"] {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+}
+.play-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.harmonic-clock {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+/* HORIZONTAL TIMELINE ARTIFACT SCORE (ASYMMETRIC EDITORIAL BAND) */
+.artifact-tabletop {
+  margin-top: clamp(26px, 3.2vw, 40px);
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-dark);
+  display: grid;
+  grid-template-columns: 0.62fr 1.28fr 1.1fr;
+  gap: clamp(18px, 2.4vw, 32px);
+  align-items: end;
+}
+
+.artifact {
+  margin: 0;
+}
+.artifact a { display: block; text-decoration: none; }
+.artifact img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+  border: 1px solid var(--rule-dark);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.artifact:hover img { transform: translateY(-4px); }
+
+.artifact--paper img {
+  height: 295px;
+  object-fit: cover;
+  object-position: center 12%;
+}
+.artifact--hands img,
+.artifact--school img {
+  height: 245px;
+  object-fit: cover;
+}
+
+.artifact figcaption {
+  margin-top: 9px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.artifact figcaption span {
+  color: var(--cinnabar);
+  font-weight: 600;
+  margin-right: 6px;
+}
+.artifact figcaption span {
+  color: var(--cinnabar);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+/* ==================== SCENE 2: SYLLABLE LAB & STUDIO ==================== */
+.score-lab {
+  background: var(--studio);
+  color: var(--studio-ink);
+  padding: clamp(60px, 8vw, 110px) 0 56px;
+}
+
+.lab-intro {
+  max-width: 780px;
+  margin-bottom: clamp(36px, 5vw, 54px);
+}
+.lab-kicker {
+  margin: 0 0 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e37b6f;
+}
+.lab-heading {
+  margin: 0 0 16px;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--studio-ink);
+}
+.lab-summary {
+  margin: 0;
+  color: var(--studio-soft);
+  font-size: 1.02rem;
+}
+
+.dissector-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: clamp(28px, 4vw, 54px);
+  align-items: start;
+}
+
+/* Interactive Syllable Instrument */
+.syllable-instrument {
+  border-top: 1px solid var(--rule-light);
+  padding-top: 24px;
+}
+.instrument-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.badge-mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--studio-soft);
+}
+.mini-play {
+  background: transparent;
+  color: var(--studio-ink);
+  border: 1px solid rgba(241, 234, 217, 0.34);
+  padding: 8px 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.mini-play[aria-pressed="true"], .mini-play:hover {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+}
+
+.syllable-tokens {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+  line-height: 1.55;
+  color: var(--studio-ink);
+  margin-bottom: 20px;
+}
+.tok {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--studio-ink);
+  background: rgba(241, 234, 217, 0.09);
+  border: 0;
+  border-bottom: 2px solid #e37b6f;
+  padding: 2px 9px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.tok.is-active, .tok:hover {
+  background: var(--cinnabar);
+  color: var(--studio-ink);
+}
+
+.pitch-canvas-shell {
+  border-bottom: 1px solid var(--rule-light);
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+}
+#pitch-contour {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 14px;
+}
+.pitch-legend {
+  margin: 0;
+  color: var(--studio-soft);
+  font-size: 0.96rem;
+}
+.pitch-legend strong { color: var(--studio-ink); }
+
+/* Mic Practice Strip */
+.mic-bench-copy strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.06rem;
+  color: var(--studio-ink);
+  margin-bottom: 4px;
+}
+.mic-bench-copy p {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--studio-soft);
+}
+.mic-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.mic-btn {
+  background: var(--cinnabar);
+  color: var(--studio-ink);
+  border: 0;
+  padding: 10px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+}
+.mic-status {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  color: var(--studio-soft);
+}
+.mic-scope {
+  display: block;
+  width: 100%;
+  height: 58px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.mic-playback { margin-top: 12px; }
+.mic-playback audio { width: 100%; }
+
+/* Right Column: Subtitled Classroom Video + Artisan Pair */
+.classroom-column {
+  border-top: 1px solid var(--rule-light);
+  padding-top: 24px;
+}
+.club-video-figure { margin: 0 0 28px; }
+.club-video-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+.club-video-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--studio-soft);
+}
+.club-video-figure strong { color: var(--studio-ink); }
+
+.artisan-pair-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.mini-portrait { margin: 0; }
+.mini-portrait a { display: block; }
+.mini-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+.mini-portrait figcaption {
+  margin-top: 9px;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--studio-soft);
+}
+.mini-portrait strong { color: var(--studio-ink); }
+
+.songbook-footer {
+  margin-top: clamp(48px, 6vw, 72px);
+  padding-top: 22px;
+  border-top: 1px solid var(--rule-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--studio-soft);
+}
+.footer-nav { display: flex; gap: 22px; }
+.footer-nav a { color: var(--studio-ink); text-decoration: none; }
+.footer-nav a:hover { color: #e37b6f; }
+
+/* MODAL */
+.artifact-modal {
+  max-width: min(92vw, 1120px);
+  border: 0;
+  padding: 20px;
+  background: #141210;
+  color: var(--studio-ink);
+}
+.artifact-modal::backdrop { background: rgba(12, 11, 10, 0.86); }
+.modal-close {
+  display: block;
+  margin-left: auto;
+  margin-bottom: 10px;
+  background: transparent;
+  border: 1px solid var(--rule-light);
+  color: var(--studio-ink);
+  padding: 6px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+}
+.modal-frame { margin: 0; }
+.modal-frame img {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+}
+.modal-frame figcaption {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--studio-soft);
+}
+
+/* ==================== MOBILE ==================== */
+@media (max-width: 960px) {
+  .head-row { padding-block: 10px; gap: 10px; }
+  .score-code, .dir-switch, .back-existing { display: none; }
+  .back-hub { white-space: nowrap; }
+  .last-edited { text-align: right; font-size: 10px; line-height: 1.35; }
+  .hero-statement { text-align: left; }
+  .songbook-title { font-size: clamp(2.4rem, 10vw, 3.6rem); }
+  .resonance-bar { justify-content: flex-start; }
+  .artifact-tabletop { grid-template-columns: 1fr; }
+  .artifact--paper img { height: 260px; }
+  .dissector-grid, .artisan-pair-strip { grid-template-columns: 1fr; }
+  .songbook-footer { flex-direction: column; align-items: flex-start; }
+}

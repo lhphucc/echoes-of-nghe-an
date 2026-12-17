@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direction B: The Broadsheet &amp; Photo Essay — Echoes of Nghệ An</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../../assets/fonts/editorial-fonts.css">
+  <link rel="stylesheet" href="../../assets/fonts/explore-fonts.css">
+  <link rel="stylesheet" href="../../vendor/lenis.css">
+  <link rel="stylesheet" href="b.css">
+  <script defer src="../../vendor/gsap.min.js"></script>
+  <script defer src="../../vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../../vendor/lenis.min.js"></script>
+  <script defer src="b.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#story-column">Skip to article</a>
+  <div class="sheet-rail" aria-hidden="true"><span data-sheet-progress></span></div>
+
+  <!-- NEWSPAPER DATELINE MASTHEAD -->
+  <header class="sheet-masthead">
+    <div class="sheet-wrap masthead-top">
+      <div class="masthead-section">
+        <a href="../" class="hub-back">← Directions</a>
+        <span>Arts &amp; Heritage Dispatch · Nghệ An</span>
+      </div>
+      <a class="masthead-title" href="./">VÍ GIẶM FIELD DISPATCH</a>
+      <div class="masthead-right">
+        <nav class="dir-switch" aria-label="Switch art direction prototype">
+          <a href="../a/">A</a>
+          <a class="is-current" href="./" aria-current="page">B</a>
+          <a href="../c/">C</a>
+        </nav>
+        <p class="last-edited">
+          <span>Last edited</span>
+          <time datetime="2026-12-17T18:10:00+07:00">17 Dec 2026 · 18:10 ICT</time>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO BROADSHEET FRONT PAGE -->
+    <section class="front-page" aria-labelledby="sheet-headline">
+      <div class="sheet-wrap">
+        <div class="front-grid">
+          <div class="front-lead">
+            <p class="dateline-kicker">Vinh Phú Ward &amp; Thái Hòa · Special Feature</p>
+            <h1 id="sheet-headline" class="broadsheet-title">Echoes of Nghệ An</h1>
+            <p class="broadsheet-deck">More than a decade after UNESCO inscribed Ví Giặm as Intangible Cultural Heritage, neighborhood artisans and an active-duty soldier ask how a rural singing tradition survives among younger generations.</p>
+
+            <!-- Inline Newspaper Field-Audio Strip -->
+            <div class="tape-strip" data-tape-player>
+              <audio preload="metadata" src="../../assets/opening.mp3" aria-label="Recording from the Vinh Phú rehearsal hall"></audio>
+              <button type="button" class="tape-btn" aria-pressed="false" data-tape-btn>
+                <span class="tape-glyph" aria-hidden="true">▶</span>
+                <span data-tape-label>Play Field Recording 01 · Inside the Vinh Phú Hall</span>
+              </button>
+              <div class="tape-track">
+                <input class="tape-range" type="range" min="0" max="14" step="0.05" value="0" aria-label="Scrub field recording" disabled>
+              </div>
+              <span class="tape-clock" data-tape-clock>0:00 / 0:14</span>
+            </div>
+          </div>
+
+          <aside class="front-folio" aria-label="Dispatch field details">
+            <div class="folio-item">
+              <span class="folio-label">Tradition</span>
+              <p>Nghệ Tĩnh Ví and Giặm Folk Singing (UNESCO Decision 9.COM/10.46, 2014)</p>
+            </div>
+            <div class="folio-item">
+              <span class="folio-label">Principal Voices</span>
+              <p>Thiếu tá QNCN, NNƯT Lê Tiến Huy &amp; NNƯT Trần Văn Hồng</p>
+            </div>
+            <div class="folio-item">
+              <span class="folio-label">Rehearsal Floor</span>
+              <p>Vinh Phú Ward Club &amp; Thái Hòa Primary School outreach</p>
+            </div>
+            <div class="folio-item folio-item--last">
+              <span class="folio-label">Rollback</span>
+              <p><a href="../../">View existing feature build →</a></p>
+            </div>
+          </aside>
+        </div>
+
+        <figure class="front-plate" data-sheet-reveal>
+          <a href="../../assets/club-hall-wide.jpg" data-photo-zoom data-caption="Vinh Phú Ward Ví Giặm Folk Singing Club fills three long wooden rows with neighborhood elders holding loose printed sheets as Artisan Trần Văn Hồng leads the melody.">
+            <img src="../../assets/club-hall-wide.jpg" width="1600" height="900" alt="Wide photograph inside Vinh Phú Ward rehearsal hall filled with elder singers" fetchpriority="high" decoding="async">
+          </a>
+          <figcaption>
+            <strong>Photograph I.</strong> Members of the Vinh Phú Ward Ví Giặm Folk Singing Club hold printed verse sheets during a neighborhood practice session. Most chairs along the hall belong to middle-aged and elderly residents.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SCENE 2: LONGFORM COLUMN & UNBOXED DUAL ARTISAN ESSAY -->
+    <section class="broadsheet-story" id="story-column" aria-labelledby="story-subhead">
+      <div class="sheet-wrap">
+        <div class="prose-column" data-sheet-reveal>
+          <h2 id="story-subhead" class="editorial-subhead">A room held together by memory and loose paper</h2>
+          <p class="drop-cap">Inside the rehearsal hall of the Vinh Phú Ward Ví Giặm Folk Singing Club, local residents gather regularly to practise the melodies of their homeland. Drawn together by shared affection for regional verse, nearly every bench belongs to older neighbors, while younger listeners appear only in scattered pockets.</p>
+          <p>Rooted in rural river work songs and humorous conversational verse along the Lam River in Nghệ An and Hà Tĩnh, Ví and Giặm carry local inflection where ordinary speech becomes melody. Yet ten years after international heritage status arrived, keeping the room filled after dusk falls increasingly on individual persistence.</p>
+        </div>
+
+        <!-- BROADSHEET TWO-IMAGE SPREAD -->
+        <div class="photo-spread" data-sheet-reveal>
+          <figure class="spread-main">
+            <a href="../../assets/table-teacups-singing.jpg" data-photo-zoom data-caption="Tea glasses, plates of tangerines, and hand-copied verses anchor evening practice along the front wooden table in Vinh Phú.">
+              <img src="../../assets/table-teacups-singing.jpg" width="1280" height="720" alt="Close photograph along the wooden club table showing iced tea glasses, fruit, and lyric papers" loading="lazy" decoding="async">
+            </a>
+            <figcaption><strong>Above.</strong> Iced tea glasses, tangerines, and loose paper copies sit beside singers; artisans even tap teacups or bowls to help beginners feel the rhythm.</figcaption>
+          </figure>
+          <figure class="spread-side">
+            <a href="../../assets/club-front-back.jpg" data-photo-zoom data-caption="Looking forward across Vinh Phú hall toward the stage banner during collective rehearsal.">
+              <img src="../../assets/club-front-back.jpg" width="1400" height="788" alt="Club singers reading sheets looking toward the front podium" loading="lazy" decoding="async">
+            </a>
+            <figcaption><strong>Right.</strong> Printed sheets serve as a practical bridge between older club hosts and occasional student visitors.</figcaption>
+          </figure>
+        </div>
+
+        <!-- OPPOSING PORTRAIT COLUMNS (HAIRLINE RULE DIVIDED, ZERO CARDS) -->
+        <div class="portraits-rule-grid">
+          <article class="portrait-col" data-sheet-reveal>
+            <p class="col-index">Profile 01 · Military Duty &amp; Folk Clubs</p>
+            <figure class="portrait-frame">
+              <a href="../../assets/huy-portrait-dji.jpg" data-photo-zoom data-caption="Thiếu tá QNCN, Nghệ nhân Ưu tú Lê Tiến Huy (born 1974, Đô Lương District, Nghệ An), a professional military serviceman devoted to preserving and teaching Ví, Giặm Nghệ Tĩnh.">
+                <img src="../../assets/huy-portrait-dji.jpg" width="1280" height="720" alt="Thiếu tá QNCN, Nghệ nhân Ưu tú Lê Tiến Huy in black puffer jacket during field interview" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Thiếu tá QNCN, Nghệ nhân Ưu tú Lê Tiến Huy (born 1974, Đô Lương, Nghệ An).</figcaption>
+            </figure>
+
+            <h3 class="col-title">Lê Tiến Huy</h3>
+            <p>A professional soldier dedicated to preserving and teaching Nghệ Tĩnh Ví, Giặm, Huy absorbed folk singing early from his mother’s and grandmother’s lullabies before adapting playful verses for youth clubs, villages, and soldiers in his unit.</p>
+
+            <blockquote class="newspaper-quote">
+              <p>“Getting the younger generation to truly love and feel passionate about a hometown folk genre like Ví Giặm is extremely difficult. It demands that those of us who teach and promote it constantly find new ways to make young people know, enjoy and connect with these melodies.”</p>
+            </blockquote>
+
+            <div class="inline-clip">
+              <video controls playsinline preload="metadata" poster="../../assets/huy-960.webp" aria-label="Interview video: Lê Tiến Huy discussing why reaching younger learners requires fresh approaches">
+                <source src="../../assets/huy-stakes.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="../../assets/huy-stakes.vtt" default>
+              </video>
+              <p class="clip-caption">Field Video (0:24 · English subtitles): Huy explains why mechanical repetition drives young ears away.</p>
+            </div>
+          </article>
+
+          <article class="portrait-col portrait-col--right" data-sheet-reveal>
+            <p class="col-index">Profile 02 · Composition &amp; Club Instruction</p>
+            <figure class="portrait-frame">
+              <a href="../../assets/hong-portrait-mic.jpg" data-photo-zoom data-caption="Nghệ nhân Ưu tú Trần Văn Hồng — longtime artisan preserving, composing (including Bác về thăm quê hương), and teaching Ví, Giặm Nghệ Tĩnh — guiding singers at Vinh Phú Ward.">
+                <img src="../../assets/hong-portrait-mic.jpg" width="1200" height="900" alt="Nghệ nhân Ưu tú Trần Văn Hồng in white polo shirt holding a wireless microphone" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Nghệ nhân Ưu tú Trần Văn Hồng during evening practice at Vinh Phú Ward.</figcaption>
+            </figure>
+
+            <h3 class="col-title">Trần Văn Hồng</h3>
+            <p>A longtime artisan committed to preserving, composing, and teaching Nghệ Tĩnh Ví, Giặm. From evening sessions at Vinh Phú Ward to courtyard rehearsals at Thái Hòa Primary School, Hồng writes accessible repertoire—such as <cite lang="vi">Bác về thăm quê hương</cite>—and leans over wooden desks to trace dialect cues with visiting college learners.</p>
+
+            <figure class="secondary-plate">
+              <a href="../../assets/hong-coaching-table.jpg" data-photo-zoom data-caption="Trần Văn Hồng coaching university learners at the front club table in Vinh Phú.">
+                <img src="../../assets/hong-coaching-table.jpg" width="1276" height="956" alt="Trần Văn Hồng seated next to visiting students reading lyric papers" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Guiding visiting students syllable by syllable before the room joins in full chorus.</figcaption>
+            </figure>
+          </article>
+        </div>
+
+        <!-- WRITTEN TESTIMONY STRIP: FORMER LEARNER -->
+        <aside class="witness-strip" data-sheet-reveal aria-label="Perspective from a former young learner">
+          <div class="witness-kicker">Written Record · Next Generation</div>
+          <blockquote class="witness-quote">
+            <p>“Young people today are more exposed to modern music, while opportunities to experience Ví Giặm remain limited. If it were introduced in more familiar and innovative ways, I believe more young people would grow to love it.”</p>
+            <footer>— Former Ví Giặm learner, now studying at the Ho Chi Minh City Conservatory of Music (portrait not paired with unrelated reporting subjects)</footer>
+          </blockquote>
+        </aside>
+
+        <footer class="sheet-footer">
+          <span>Direction B Prototype Complete (Front Page + Broadsheet Essay Scene)</span>
+          <div class="footer-links">
+            <a href="../a/">← Compare Direction A (Cinema)</a>
+            <a href="../c/">Next: Compare Direction C (Songbook) →</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="photo-modal" aria-label="Enlarged editorial photograph">
+    <button type="button" class="modal-close" data-modal-close>Close ×</button>
+    <figure class="modal-figure">
+      <img src="../../assets/club-hall-wide.jpg" alt="">
+      <figcaption data-modal-caption></figcaption>
+    </figure>
+  </dialog>
+</body>
+</html>

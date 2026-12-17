@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direction C: The Living Songbook &amp; Voice Canvas — Echoes of Nghệ An</title>
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/fonts/editorial-fonts.css">
+  <link rel="stylesheet" href="../../assets/fonts/explore-fonts.css">
+  <link rel="stylesheet" href="../../vendor/lenis.css">
+  <link rel="stylesheet" href="c.css">
+  <script defer src="../../vendor/gsap.min.js"></script>
+  <script defer src="../../vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../../vendor/lenis.min.js"></script>
+  <script defer src="c.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#scene-score">Skip to interactive score</a>
+  <div class="score-progress" aria-hidden="true"><span data-score-progress></span></div>
+
+  <header class="songbook-head">
+    <div class="score-wrap head-row">
+      <div class="head-left">
+        <a href="../" class="back-hub">← Exploration Hub</a>
+        <span class="score-code">VÍ GIẶM VOICE CONTINUUM · NGHỆ AN</span>
+      </div>
+      <nav class="dir-switch" aria-label="Switch art direction prototype">
+        <a href="../a/">A · Cinema</a>
+        <a href="../b/">B · Broadsheet</a>
+        <a class="is-current" href="./" aria-current="page">C · Songbook</a>
+      </nav>
+      <div class="head-right">
+        <a href="../../" class="back-existing">Existing build</a>
+        <p class="last-edited">
+          <span>Last edited</span>
+          <time datetime="2026-12-17T18:10:00+07:00">17 Dec 2026 · 18:10 ICT</time>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SCENE 1: INTERACTIVE ACOUSTIC SCORE + LAYERED TABLETOP PRINTS -->
+    <section class="songbook-hero" aria-labelledby="songbook-title">
+      <canvas class="songbook-canvas" id="hero-resonance" aria-hidden="true"></canvas>
+
+      <div class="score-wrap hero-stage-wrap">
+        <div class="hero-statement">
+          <p class="region-meta">Lam River Oral Tradition · UNESCO Heritage 2014 · Vinh Phú &amp; Thái Hòa</p>
+          <h1 id="songbook-title" class="songbook-title">Hold the Breath Between Notes</h1>
+          <p class="songbook-lead">Western sheet music does not write down how an elder stretches a single Nghệ Tĩnh vowel across an evening hall. Press listen below, then inspect the rehearsal prints and vocal cues fighting to stay alive.</p>
+
+          <div class="resonance-bar" data-hero-audio>
+            <audio preload="metadata" src="../../assets/opening.mp3" aria-label="Fourteen-second recording from Vinh Phú Ví Giặm rehearsal hall"></audio>
+            <button type="button" class="play-pill" aria-pressed="false" data-play-hero>
+              <span class="play-dot" aria-hidden="true"></span>
+              <span data-hero-label>Sound On · Listen to Vinh Phú Club Opening (0:14)</span>
+            </button>
+            <span class="harmonic-clock" data-hero-clock>0:00 / 0:14 · click any artifact to enlarge</span>
+          </div>
+        </div>
+
+        <!-- Asymmetric Horizontal Score Artifacts (Clean Museum Archival Alignment) -->
+        <div class="artifact-tabletop" aria-label="Primary documentary artifacts in sequence">
+          <figure class="artifact artifact--paper">
+            <a href="../../assets/paper-900.webp" data-artifact-zoom data-caption="Printed sheet for Bác về thăm quê hương, authored by Meritorious Artisan Trần Văn Hồng, with explicit 'ơ' elongation syllables written right into the line.">
+              <img src="../../assets/paper-900.webp" width="900" height="1600" alt="Printed Ví Giặm lyric sheet titled Bác về thăm quê hương with inserted ơ cues" decoding="async">
+            </a>
+            <figcaption><span>01 · SCORE</span> Printed lyric sheet with explicit “ơ” breath cues</figcaption>
+          </figure>
+
+          <figure class="artifact artifact--hands">
+            <a href="../../assets/table-teacups-singing.jpg" data-artifact-zoom data-caption="Glasses of iced tea, plates of tangerines, and loose lyric pages anchor club rehearsal along the long wooden tables in Vinh Phú.">
+              <img src="../../assets/table-teacups-singing.jpg" width="1280" height="720" alt="Close rehearsal table view showing iced tea glasses, oranges, and club singers holding lyric sheets" decoding="async">
+            </a>
+            <figcaption><span>02 · REHEARSAL</span> Singing word by word across tea glasses and loose copies</figcaption>
+          </figure>
+
+          <figure class="artifact artifact--school">
+            <a href="../../assets/school-hong-girls-mic.jpg" data-artifact-zoom data-caption="Nghệ nhân Ưu tú Trần Văn Hồng smiling alongside pupils at Thái Hòa Primary School as children read lyrics into a microphone.">
+              <img src="../../assets/school-hong-girls-mic.jpg" width="1280" height="720" alt="Artisan Trần Văn Hồng guiding two primary school girls at Thái Hòa Primary School" decoding="async">
+            </a>
+            <figcaption><span>03 · OUTREACH</span> Passing the melody to Thái Hòa Primary School pupils</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: THE ANATOMY OF "NHẤN NHÁ" & PARTICIPATORY PRACTICE -->
+    <section class="score-lab" id="scene-score" aria-labelledby="lab-title">
+      <div class="score-wrap">
+        <div class="lab-intro" data-score-reveal>
+          <p class="lab-kicker">Scene II · The Singing Method &amp; Live Classroom</p>
+          <h2 id="lab-title" class="lab-heading">Click a syllable to hear how meaning shapes pitch</h2>
+          <p class="lab-summary">Behind every deceptively plain verse lies a disciplined oral pedagogy taught by Nghệ nhân Ưu tú Trần Văn Hồng and Thiếu tá QNCN, Nghệ nhân Ưu tú Lê Tiến Huy: picture the homeland first, articulate Nghệ Tĩnh dialect weights cleanly, and hold breath transitions together.</p>
+        </div>
+
+        <div class="dissector-grid" data-score-reveal>
+          <!-- Interactive Syllable & Pitch Contour Canvas -->
+          <div class="syllable-instrument" data-syllable-lab>
+            <div class="instrument-top">
+              <span class="badge-mono">Excerpt · <cite lang="vi">Bác về thăm quê hương</cite> (NNƯT Trần Văn Hồng)</span>
+              <div class="audio-pair">
+                <audio preload="metadata" src="../../assets/lead-song.mp3" id="lab-lead-audio"></audio>
+                <button type="button" class="mini-play" data-play-lead aria-pressed="false">▶ Hear Trần Văn Hồng’s Solo Phrase (0:18)</button>
+              </div>
+            </div>
+
+            <div class="syllable-tokens" lang="vi" role="group" aria-label="Interactive Nghệ Tĩnh syllable analysis">
+              <button type="button" class="tok is-active" data-tok="nhan">Những lời</button>
+              <span class="tok-static">Bác</span>
+              <button type="button" class="tok" data-tok="bridge">ơ</button>
+              <button type="button" class="tok" data-tok="tone">dạy</button>
+              <span class="tok-static">, khắc ghi trong</span>
+              <button type="button" class="tok" data-tok="luyen">ơ lòng</button>
+            </div>
+
+            <div class="pitch-canvas-shell">
+              <canvas id="pitch-contour" width="760" height="150" aria-hidden="true"></canvas>
+              <p class="pitch-legend" data-tok-readout>
+                <strong>Nhấn nhá (Syllable emphasis):</strong> Spoken Nghệ Tĩnh weight locks the opening phrase gently on breath before gliding upward—if a learner levels out local inflection into flat pop phrasing, the song loses its folk core.
+              </p>
+            </div>
+
+            <!-- Live Mic Response Check -->
+            <div class="mic-bench" data-mic-bench>
+              <div class="mic-bench-copy">
+                <strong>Try holding the “ơ” breath bridge yourself</strong>
+                <p>Press Record to capture up to 15 seconds directly in your browser (stays local in memory until saved or discarded), while watching your vocal envelope trace beside the chorus cue.</p>
+              </div>
+              <div class="mic-controls">
+                <button type="button" class="mic-btn" data-mic-toggle aria-pressed="false">● Test Vocal Take (Mic)</button>
+                <span class="mic-status" data-mic-status>Ready when you are</span>
+              </div>
+              <canvas class="mic-scope" id="c-mic-scope" width="640" height="58" aria-hidden="true"></canvas>
+              <div class="mic-playback" data-mic-playback hidden>
+                <audio controls preload="none"></audio>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Subtitled Classroom Correction + Huy Field Context -->
+          <div class="classroom-column">
+            <figure class="club-video-figure">
+              <video controls playsinline preload="metadata" poster="../../assets/hong-correction-poster.jpg" aria-label="Video: Trần Văn Hồng pausing chorus rehearsal to fix sustained ornamentation">
+                <source src="../../assets/hong-correction.mp4" type="video/mp4">
+                <track kind="captions" srclang="en" label="English captions" src="../../assets/hong-correction.vtt" default>
+              </video>
+              <figcaption>
+                <strong>Live Classroom Sound (0:17 · English captions):</strong> Trần Văn Hồng halts the room the moment singers hurry past “lớn ơi”, holding the sustain so twenty voices settle cleanly together.
+              </figcaption>
+            </figure>
+
+            <div class="artisan-pair-strip">
+              <figure class="mini-portrait">
+                <a href="../../assets/huy-portrait-dji.jpg" data-artifact-zoom data-caption="Thiếu tá QNCN, Nghệ nhân Ưu tú Lê Tiến Huy (born 1974, Đô Lương, Nghệ An) — professional soldier dedicated to preserving and teaching Ví, Giặm Nghệ Tĩnh.">
+                  <img src="../../assets/huy-portrait-dji.jpg" width="1280" height="720" alt="Thiếu tá QNCN, Nghệ nhân Ưu tú Lê Tiến Huy in black puffer jacket" loading="lazy" decoding="async">
+                </a>
+                <figcaption>
+                  <strong>Thiếu tá QNCN Lê Tiến Huy</strong> (b. 1974, Đô Lương) stresses adapting humor and everyday settings so young learners—from schoolyards to army barracks—experience Ví Giặm willingly.
+                </figcaption>
+              </figure>
+
+              <figure class="mini-portrait">
+                <a href="../../assets/club-youth-reading.jpg" data-artifact-zoom data-caption="Visiting student learners sit beside Trần Văn Hồng and club seniors at Vinh Phú Ward.">
+                  <img src="../../assets/club-youth-reading.jpg" width="1276" height="956" alt="Young learners seated alongside Trần Văn Hồng holding printed lyric sheets" loading="lazy" decoding="async">
+                </a>
+                <figcaption>
+                  <strong>Nghệ nhân Ưu tú Trần Văn Hồng</strong> works directly beside college visitors in Vinh Phú and pupils at Thái Hòa Primary School so transmission crosses generational lines.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <footer class="songbook-footer">
+          <span>Direction C Prototype Complete (Interactive Canvas Hero + Syllable Dissector Scene)</span>
+          <div class="footer-nav">
+            <a href="../a/">← Inspect Direction A (Cinema)</a>
+            <a href="../b/">← Inspect Direction B (Broadsheet)</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="artifact-modal" aria-label="Archival photograph viewer">
+    <button type="button" class="modal-close" data-close-modal>Close ✕</button>
+    <figure class="modal-frame">
+      <img src="../../assets/lead-singer-crimson.jpg" alt="">
+      <figcaption data-modal-text></figcaption>
+    </figure>
+  </dialog>
+</body>
+</html>

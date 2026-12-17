@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Art Direction Exploration — Echoes of Nghệ An</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts/editorial-fonts.css">
+  <link rel="stylesheet" href="../assets/fonts/explore-fonts.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #f4f1ea;
+      --ink: #161513;
+      --muted: #5a564f;
+      --rule: rgba(22, 21, 19, 0.16);
+      --accent: #7e221b;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hub-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      padding: 20px clamp(20px, 4vw, 56px);
+      border-bottom: 1px solid var(--rule);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .hub-head a { color: var(--ink); text-decoration: none; }
+    .hub-head a:hover { text-decoration: underline; }
+    .hub-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 56px);
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 4.4vw, 4.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+    .hub-lead {
+      max-width: 66ch;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0 0 44px;
+    }
+    .directions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      border-top: 1px solid var(--ink);
+      padding-top: 28px;
+    }
+    .dir-entry {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--rule);
+      padding-right: 28px;
+    }
+    .dir-entry:last-child { border-right: 0; padding-right: 0; }
+    .dir-code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    .dir-entry h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.1;
+      margin: 0 0 14px;
+      font-weight: 600;
+    }
+    .dir-entry p {
+      font-size: 0.95rem;
+      line-height: 1.62;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    .dir-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      border-top: 1px solid var(--rule);
+      padding: 14px 0 22px;
+    }
+    .dir-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      background: var(--ink);
+      color: #f4f1ea;
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      transition: background 180ms ease;
+    }
+    .dir-open:hover { background: var(--accent); }
+    @media (max-width: 960px) {
+      .directions { grid-template-columns: 1fr; gap: 36px; }
+      .dir-entry { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 32px; }
+      .dir-entry:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hub-head">
+    <a href="../">← Existing Feature (Rollback Safe)</a>
+    <span>VISUAL EXPLORATION · ECHOES OF NGHỆ AN</span>
+    <span>Last edited: <time datetime="2026-12-17T18:10:00+07:00">17 Dec 2026 · 18:10 ICT</time></span>
+  </header>
+
+  <main class="hub-wrap">
+    <h1>Three Editorial Art Directions</h1>
+    <p class="hub-lead">Built from verified documentary recordings, interview footage, and transcripts gathered in Nghệ An. Each prototype differs in spatial grammar, typography, sound role, and visual pacing rather than color theme alone.</p>
+
+    <section class="directions" aria-label="Art direction prototypes">
+      <article class="dir-entry">
+        <div>
+          <p class="dir-code">Direction A · Cinema</p>
+          <h2>Immersive Documentary Film</h2>
+          <p>Widescreen full-viewport motion opening with lower-third typography, sound curtain, and a slow nocturnal transition into Vinh Phú Hall and Thiếu tá QNCN Lê Tiến Huy’s testimony.</p>
+          <div class="dir-meta">
+            Type: Cormorant Garamond + Be Vietnam Pro<br>
+            Opening: Full-bleed evening chorus motion reel<br>
+            Scene 2: Panorama cut + subtitled field interview
+          </div>
+        </div>
+        <a class="dir-open" href="a/"><span>Open Direction A Prototype</span><span>→</span></a>
+      </article>
+
+      <article class="dir-entry">
+        <div>
+          <p class="dir-code">Direction B · Journalism</p>
+          <h2>Contemporary Editorial Broadsheet</h2>
+          <p>Unbleached archival broadsheet structured around bare typographic authority, hairline newspaper columns, drop-cap prose, and borderless photo spreads opposing both Meritorious Artisans.</p>
+          <div class="dir-meta">
+            Type: Playfair Display + Newsreader<br>
+            Opening: Broadsheet masthead + panoramic plate<br>
+            Scene 2: Dual unboxed portraits &amp; conservatory record
+          </div>
+        </div>
+        <a class="dir-open" href="b/"><span>Open Direction B Prototype</span><span>→</span></a>
+      </article>
+
+      <article class="dir-entry">
+        <div>
+          <p class="dir-code">Direction C · Experimental</p>
+          <h2>Interactive Songbook &amp; Voice Canvas</h2>
+          <p>Audacious audio-reactive instrument treating sung Nghệ Tĩnh inflection, physical rehearsal sheets, and live chorus correction as a playable visual score.</p>
+          <div class="dir-meta">
+            Type: Space Grotesk + Fraunces + IBM Plex Mono<br>
+            Opening: Live acoustic contour + layered field prints<br>
+            Scene 2: Clickable “ơ” inflection lab + mic practice
+          </div>
+        </div>
+        <a class="dir-open" href="c/"><span>Open Direction C Prototype</span><span>→</span></a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
