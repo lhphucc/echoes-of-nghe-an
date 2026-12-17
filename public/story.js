@@ -2,6 +2,16 @@
   const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
   const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false;
 
+  const localizedMessages = new Map();
+  function setLocalText(el, en, vi) {
+    if (!el) return;
+    localizedMessages.set(el, { en, vi });
+    el.textContent = window.getEchoesLang?.() === 'vi' ? vi : en;
+  }
+  document.addEventListener('echoes:lang', () => {
+    for (const [el, text] of localizedMessages) el.textContent = text[window.getEchoesLang?.() === 'vi' ? 'vi' : 'en'];
+  });
+
   const clock = seconds => {
     const s = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -260,7 +270,7 @@
     function syncPlayState() {
       const playing = !audio.paused && !audio.ended;
       button.setAttribute('aria-pressed', String(playing));
-      button.setAttribute('aria-label', playing ? 'Pause opening Ví Giặm recording' : 'Play opening Ví Giặm recording');
+      button.setAttribute('aria-label', window.getEchoesLang?.() === 'vi' ? (playing ? 'Tạm dừng bản thu Ví Giặm mở đầu' : 'Phát bản thu Ví Giặm mở đầu') : (playing ? 'Pause opening Ví Giặm recording' : 'Play opening Ví Giặm recording'));
       if (playing && !rafId) rafId = requestAnimationFrame(tick);
       if (!playing) drawSpectrum(false, audio.currentTime / (audio.duration || 14));
     }
@@ -269,7 +279,7 @@
       if (audio.paused) {
         audio.play().catch(() => {
           status.hidden = false;
-          status.textContent = 'Browser prevented audio start - click play again or check audio output.';
+          setLocalText(status, 'Browser prevented audio start - click play again or check audio output.', 'Trình duyệt chưa cho phát âm thanh - hãy bấm phát lại hoặc kiểm tra đầu ra âm thanh.');
         });
       } else {
         audio.pause();
@@ -284,6 +294,7 @@
     audio.addEventListener('play', syncPlayState);
     audio.addEventListener('pause', syncPlayState);
     audio.addEventListener('ended', syncPlayState);
+    document.addEventListener('echoes:lang', syncPlayState);
     drawSpectrum(false, 0);
   }
   setupHeroPlayer();
@@ -476,7 +487,7 @@
     const sCtx = scopeCanvas?.getContext('2d');
 
     if (!btn || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      if (status) status.textContent = 'Browser microphone recording is unavailable here. You can still listen and sing along using the tracks beside this panel.';
+      if (status) setLocalText(status, 'Browser microphone recording is unavailable here. You can still listen and sing along using the tracks beside this panel.', 'Trình duyệt hiện không hỗ trợ ghi âm micro. Bạn vẫn có thể nghe và hát theo các bản thu bên cạnh.');
       return;
     }
 
@@ -538,7 +549,7 @@
         audioCtx = null;
       }
       btn.setAttribute('aria-pressed', 'false');
-      if (btnLabel) btnLabel.textContent = (window.getEchoesLang?.() === 'vi') ? 'Ghi lại' : 'Record again';
+      if (btnLabel) setLocalText(btnLabel, 'Record again', 'Ghi lại');
       drawIdleScope();
     }
 
@@ -547,6 +558,7 @@
         stopRecording();
         return;
       }
+      localizedMessages.delete(status);
       status.textContent = '';
       try {
         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -561,9 +573,7 @@
           takeUrl = URL.createObjectURL(blob);
           takeAudio.src = takeUrl;
           takeBox.hidden = false;
-          status.textContent = (window.getEchoesLang?.() === 'vi')
-            ? 'Đã lưu cục bộ trên tab này. Nghe lại hoặc tải về bên dưới.'
-            : 'Recorded locally in this tab. Play back or save below.';
+          setLocalText(status, 'Recorded locally in this tab. Play back or save below.', 'Đã lưu cục bộ trên tab này. Nghe lại hoặc tải về bên dưới.');
         });
 
         try {
@@ -582,8 +592,8 @@
         timer.hidden = false;
         timer.textContent = '0:00 / 0:30';
         btn.setAttribute('aria-pressed', 'true');
-        if (btnLabel) btnLabel.textContent = (window.getEchoesLang?.() === 'vi') ? 'Dừng ghi âm' : 'Stop recording';
-        status.textContent = (window.getEchoesLang?.() === 'vi') ? 'Đang thu âm từ micro…' : 'Recording live microphone input…';
+        if (btnLabel) setLocalText(btnLabel, 'Stop recording', 'Dừng ghi âm');
+        setLocalText(status, 'Recording live microphone input…', 'Đang thu âm từ micro…');
         if (analyser) drawLiveScope();
 
         timerId = setInterval(() => {
@@ -592,9 +602,7 @@
           if (elapsed >= 30) stopRecording();
         }, 250);
       } catch {
-        status.textContent = (window.getEchoesLang?.() === 'vi')
-          ? 'Micro bị từ chối quyền hoặc không khả dụng. Các bản nghe mẫu bên cạnh vẫn phát bình thường.'
-          : 'Microphone access was denied or unavailable. Sample playback above still works normally.';
+        setLocalText(status, 'Microphone access was denied or unavailable. Sample playback above still works normally.', 'Micro bị từ chối quyền hoặc không khả dụng. Các bản nghe mẫu bên cạnh vẫn phát bình thường.');
       }
     });
 
@@ -612,7 +620,7 @@
       takeAudio.removeAttribute('src');
       takeBox.hidden = true;
       timer.hidden = true;
-      status.textContent = (window.getEchoesLang?.() === 'vi') ? 'Đã xóa bản thu.' : 'Take discarded.';
+      setLocalText(status, 'Take discarded.', 'Đã xóa bản thu.');
     });
 
     drawIdleScope();
@@ -643,9 +651,7 @@
       }
       resultsBox.hidden = false;
       if (isUpdate && status) {
-        status.textContent = (window.getEchoesLang?.() === 'vi')
-          ? 'Đã lưu lựa chọn trên trình duyệt.'
-          : 'Vote saved locally in this browser.';
+        setLocalText(status, 'Vote saved locally in this browser.', 'Đã lưu lựa chọn trên trình duyệt.');
       }
     }
 
@@ -688,6 +694,8 @@
       caption.textContent = t.dataset.caption || thumbImg?.alt || '';
       count.textContent = `${index + 1} / ${triggers.length}`;
     }
+
+    document.addEventListener('echoes:lang', () => { if (dialog.open) show(index); });
 
     triggers.forEach((t, i) => {
       t.addEventListener('click', e => {

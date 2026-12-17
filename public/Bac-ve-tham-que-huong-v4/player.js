@@ -58,7 +58,8 @@ const TEXT={
     nextPrefix:'Next line: ',
     lastLine:'Reached the final line.',
     btnStamp:'Set cue',
-    btnPreview:'Preview'
+    btnPreview:'Preview',
+    cue:'Cue ', close:'Close', seek:'Seek playback', player:'Synchronized lyrics player'
   },
   vi:{
     credit:'Ví, Giặm Nghệ Tĩnh · Soạn lời: Nghệ nhân Ưu tú Trần Văn Hồng',
@@ -85,13 +86,13 @@ const TEXT={
     speedTip:'Tốc độ phát',
     muteTip:'Tắt tiếng',
     volTip:'Âm lượng',
-    toastPlayErr:'Không phát được audio. Hãy bấm Phát lại.',
+    toastPlayErr:'Không phát được âm thanh. Hãy bấm Phát lại.',
     toastKaraoke:'Karaoke · nhạc không lời',
     toastOriginal:'Bản thu gốc',
     toastSwitchErr:'Không thể chuyển bản nhạc. Hãy bấm Phát lại.',
     toastFollowOn:'Đã bật tự cuộn',
     toastFollowOff:'Đã tắt tự cuộn',
-    toastAudioErr:'Lỗi mở audio',
+    toastAudioErr:'Lỗi mở âm thanh',
     toastRepeatOn:'Lặp toàn bài',
     toastRepeatOff:'Tắt lặp bài',
     toastLoopOn:'Lặp câu đang chọn',
@@ -113,7 +114,8 @@ const TEXT={
     nextPrefix:'Câu tiếp theo: ',
     lastLine:'Đã đến câu cuối.',
     btnStamp:'Chốt',
-    btnPreview:'Nghe'
+    btnPreview:'Nghe',
+    cue:'Mốc câu ', close:'Đóng', seek:'Tua bản nhạc', player:'Trình phát lời bài hát đồng bộ'
   }
 };
 const tr=k=>(TEXT[curLang]||TEXT.en)[k]||TEXT.en[k]||k;
@@ -147,6 +149,11 @@ function applyPlayerLang(lang){
   $('importLrc').textContent=tr('importLrc');
   $('resetTimes').textContent=tr('resetTimes');
   $('syncAllLabel').textContent=tr('syncAll');
+  $('closeEdit').setAttribute('aria-label',tr('close'));
+  $('seek').setAttribute('aria-label',tr('seek'));
+  $('edit').title=tr('syncBtn');$('edit').setAttribute('aria-label',tr('syncBtn'));
+  $('panel').setAttribute('aria-label',tr('player'));
+  if($('editor').open)renderEditor();
   setPlay();
   update(true);
 }
@@ -185,7 +192,7 @@ function download(url,name){const link=document.createElement('a');link.href=url
 $('downloadK').onclick=()=>download(audioURL('karaoke'),'Bac-ve-tham-que-huong-karaoke.mp3');
 function openEdit(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});tapIndex=Math.max(0,active);renderEditor();$('editor').showModal();focusNext()}
 $('edit').onclick=openEdit;$('timingLink').onclick=openEdit;$('closeEdit').onclick=()=>$('editor').close();
-function renderEditor(){const e=$('editList');e.innerHTML='';data.forEach((d,i)=>{let r=document.createElement('div');r.className='editline';r.dataset.row=i;if(i===tapIndex)r.classList.add('selected');let input=document.createElement('input');input.type='number';input.step='.1';input.min='0';input.max='240';input.value=times[i].toFixed(2);input.setAttribute('aria-label','Cue '+(i+1));input.onchange=()=>{let v=Number(input.value);if(!Number.isFinite(v)){input.value=times[i].toFixed(2);return}let lo=i?times[i-1]+.05:0,hi=i<times.length-1?times[i+1]-.05:dur();times[i]=Math.max(lo,Math.min(hi,v));input.value=times[i].toFixed(2);save();update(true)};let text=document.createElement('span');text.textContent=d[1];if(i===tapIndex)text.className='tag';text.onclick=()=>{a.currentTime=Math.max(0,time(i)-1);tapIndex=i;renderEditor();focusNext()};let b=document.createElement('button');b.textContent=tr('btnStamp');b.onclick=()=>stamp(i);let preview=document.createElement('button');preview.textContent=tr('btnPreview');preview.onclick=()=>{tapIndex=i;a.currentTime=Math.max(0,time(i)-1);renderEditor();focusNext();play()};r.append(input,text,preview,b);e.append(r)});$('offsetVal').textContent=(offset>0?'+':'')+offset.toFixed(1)+'s';$('tapInfo').textContent=tapIndex<data.length?tr('nextPrefix')+data[tapIndex][1]:tr('lastLine')}
+function renderEditor(){const e=$('editList');e.innerHTML='';data.forEach((d,i)=>{let r=document.createElement('div');r.className='editline';r.dataset.row=i;if(i===tapIndex)r.classList.add('selected');let input=document.createElement('input');input.type='number';input.step='.1';input.min='0';input.max='240';input.value=times[i].toFixed(2);input.setAttribute('aria-label',tr('cue')+(i+1));input.onchange=()=>{let v=Number(input.value);if(!Number.isFinite(v)){input.value=times[i].toFixed(2);return}let lo=i?times[i-1]+.05:0,hi=i<times.length-1?times[i+1]-.05:dur();times[i]=Math.max(lo,Math.min(hi,v));input.value=times[i].toFixed(2);save();update(true)};let text=document.createElement('span');text.textContent=d[1];if(i===tapIndex)text.className='tag';text.onclick=()=>{a.currentTime=Math.max(0,time(i)-1);tapIndex=i;renderEditor();focusNext()};let b=document.createElement('button');b.textContent=tr('btnStamp');b.onclick=()=>stamp(i);let preview=document.createElement('button');preview.textContent=tr('btnPreview');preview.onclick=()=>{tapIndex=i;a.currentTime=Math.max(0,time(i)-1);renderEditor();focusNext();play()};r.append(input,text,preview,b);e.append(r)});$('offsetVal').textContent=(offset>0?'+':'')+offset.toFixed(1)+'s';$('tapInfo').textContent=tapIndex<data.length?tr('nextPrefix')+data[tapIndex][1]:tr('lastLine')}
 function stamp(i){if(i>=data.length)return;const t=Math.max(0,a.currentTime-offset);if(i>0&&t<=times[i-1]){notify(tr('toastOrder'));return}times[i]=Math.min(dur(),t);for(let j=i+1;j<times.length&&times[j]<=times[j-1];j++)times[j]=Math.min(dur(),times[j-1]+.1);tapIndex=i+1;save();renderEditor();focusNext();update(true)}
 function focusNext(){const row=$('editList').querySelector('[data-row="'+tapIndex+'"]');if(row)row.scrollIntoView({block:'nearest',behavior:'instant'});}
 $('startCal').onclick=()=>{a.pause();if(mode!=='original'){notify(tr('toastStartOrig'));return}a.currentTime=0;offset=0;tapIndex=0;renderEditor();focusNext();play()};

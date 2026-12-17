@@ -2,8 +2,154 @@
   const STORE_KEY = 'echoes_lang';
   const cacheEn = new Map();
   const cacheCapEn = new Map();
+  const cacheAttrsEn = new Map();
+  const englishTitle = document.title;
+  const ATTR_VI = {
+  "Under the Radar site navigation": "Điều hướng trang Under the Radar",
+  "Under the Radar - Invisible, yet Invincible. Home": "Under the Radar - Trang chủ",
+  "Publication sections": "Các chuyên mục",
+  "Rewind article navigation": "Điều hướng bài chuyên đề Nhìn lại",
+  "Rewind Feature: Echoes of Nghệ An": "Bài chuyên đề Nhìn lại: Âm vang Nghệ An",
+  "Language switcher": "Chọn ngôn ngữ",
+  "Last edited timestamp": "Thời gian cập nhật gần nhất",
+  "Echoes of Nghệ An: The Untold Fight for Ví Giặm": "Âm vang Nghệ An: Cuộc giữ gìn thầm lặng cho Ví Giặm",
+  "Fourteen-second recording from a Ví Giặm club rehearsal": "Bản thu 14 giây từ buổi tập câu lạc bộ Ví Giặm",
+  "Play opening Ví Giặm field recording": "Phát bản thu Ví Giặm mở đầu",
+  "Seek opening field recording": "Tua bản thu mở đầu",
+  "Documentary photography stack from Vinh Phú Club and Nghệ An": "Bộ ảnh tư liệu câu lạc bộ Vinh Phú và Nghệ An",
+  "Chapter quick navigation": "Điều hướng nhanh các chương",
+  "Echoes of Nghệ An longform documentary": "Phóng sự dài Âm vang Nghệ An",
+  "Echoes of Nghệ An documentary film": "Phim tài liệu Âm vang Nghệ An",
+  "Interview clip: Lê Tiến Huy discussing why reaching younger listeners is difficult": "Phỏng vấn Lê Tiến Huy về khó khăn khi tiếp cận người trẻ",
+  "Filmstrip navigation controls": "Điều khiển dải ảnh",
+  "Previous plate": "Ảnh trước",
+  "Next plate": "Ảnh tiếp theo",
+  "Three stages of learning Ví Giặm": "Ba bước học Ví Giặm",
+  "Step 1: Artisan explaining song meaning and homeland context before singing": "Bước 1: Nghệ nhân giải thích ý nghĩa và bối cảnh quê hương trước khi hát",
+  "Step 2: Studying printed lyric sheets and vocal inflections": "Bước 2: Học lời in sẵn và cách luyến láy",
+  "Step 3: Chorus singing and Artisan Trần Văn Hồng pausing the room to correct a sustained phrase": "Bước 3: Hát đồng thanh và sửa cách ngân câu cùng Nghệ nhân Trần Văn Hồng",
+  "Wide collective singing clip": "Đoạn phim toàn cảnh hát đồng thanh",
+  "Eighteen-second lead phrase by Trần Văn Hồng": "Câu hát dẫn 18 giây của Trần Văn Hồng",
+  "Eighteen seconds of group singing for sing-along practice": "Bản đồng ca 18 giây để luyện hát theo",
+  "Play back your recorded Ví Giặm take": "Nghe lại bản thu Ví Giặm của bạn",
+  "Practice session atmosphere in Vinh Phú Ward": "Không khí buổi tập tại phường Vinh Phú",
+  "Interview with Lê Tiến Huy about travel expenses and personal resources": "Phỏng vấn Lê Tiến Huy về chi phí đi lại và nguồn lực cá nhân",
+  "Children singing Ví Giặm indoors at Thái Hòa Primary School while Trần Văn Hồng cues the rhythm": "Học sinh Tiểu học Thái Hòa hát Ví Giặm theo nhịp dẫn của Trần Văn Hồng",
+  "Trần Văn Hồng teaching two children Ví Giặm rhythm at home": "Trần Văn Hồng dạy hai em nhỏ giữ nhịp Ví Giặm tại nhà",
+  "Thái Hòa Primary School photo highlights": "Ảnh hoạt động Trường Tiểu học Thái Hòa",
+  "Documentary photograph viewer": "Trình xem ảnh phóng sự",
+  "Close photograph viewer": "Đóng trình xem ảnh",
+  "Previous photograph": "Ảnh trước",
+  "Next photograph": "Ảnh tiếp theo",
+  "Field notes navigation": "Điều hướng ghi chép thực địa",
+  "Field notes sections": "Các mục ghi chép thực địa",
+  "Under the Radar logo": "Biểu trưng Under the Radar",
+  "Wide view inside the Vinh Phú Ward Ví Giặm club rehearsal hall": "Toàn cảnh hội trường tập hát Ví Giặm phường Vinh Phú",
+  "Meritorious Artisan Trần Văn Hồng holding a microphone in his white polo shirt": "Nghệ nhân Ưu tú Trần Văn Hồng mặc áo trắng cầm micro",
+  "Major and Meritorious Artisan Lê Tiến Huy in his black jacket during field interview": "Thiếu tá, Nghệ nhân Ưu tú Lê Tiến Huy mặc áo đen trong buổi phỏng vấn",
+  "Meritorious Artisan Trần Văn Hồng smiling as two primary school girls hold printed sheets": "Nghệ nhân Ưu tú Trần Văn Hồng mỉm cười bên hai nữ sinh cầm tờ lời hát",
+  "Artisan Trần Văn Hồng facing rows of seated club singers with lyric sheets": "Nghệ nhân Trần Văn Hồng đứng trước các hàng hội viên cầm lời hát",
+  "Club singers reading lyrics in a full neighbourhood meeting room": "Hội viên đọc lời hát trong hội trường đông người",
+  "Women club singers reading sheets and singing joyfully around a table": "Các nữ hội viên vui vẻ đọc lời và hát quanh bàn",
+  "Close angle along the rehearsal table with glasses of tea, fruit, and lyric sheets": "Góc cận bàn tập hát với chén trà, trái cây và tờ lời",
+  "Club singers looking forward while spare chairs remain stacked along the back wall": "Hội viên hướng về phía trước, ghế dự phòng xếp dọc tường sau",
+  "Major and Meritorious Artisan Lê Tiến Huy in black puffer jacket": "Thiếu tá, Nghệ nhân Ưu tú Lê Tiến Huy mặc áo phao đen",
+  "Meritorious Artisan Trần Văn Hồng in white polo shirt holding a wireless microphone": "Nghệ nhân Ưu tú Trần Văn Hồng mặc áo trắng cầm micro không dây",
+  "Trần Văn Hồng in white shirt leaning over printed sheets with young learners": "Trần Văn Hồng mặc áo trắng cùng người trẻ xem lời hát in sẵn",
+  "Trần Văn Hồng standing with microphone in front of seated residents": "Trần Văn Hồng cầm micro đứng trước các hội viên",
+  "Young students seated with Trần Văn Hồng at the wooden rehearsal table reading lyric sheets": "Sinh viên cùng Trần Văn Hồng đọc lời hát tại bàn gỗ",
+  "Club elders in bright traditional attire holding lyric sheets facing front": "Các hội viên cao tuổi mặc trang phục truyền thống rực rỡ cầm lời hát",
+  "Student reporting team smiling beside Major Lê Tiến Huy outdoors after interviews": "Nhóm phóng viên sinh viên chụp cùng Thiếu tá Lê Tiến Huy sau phỏng vấn",
+  "Panoramic view of Vinh Phú Ví Giặm club hall packed with singers": "Toàn cảnh hội trường câu lạc bộ Ví Giặm Vinh Phú đông người hát",
+  "Club instructor conducting in front of the entire seated chorus": "Người hướng dẫn bắt nhịp trước dàn đồng ca",
+  "Artisan Trần Văn Hồng in white polo shirt singing into a microphone onstage before seated club elders": "Nghệ nhân Trần Văn Hồng mặc áo trắng hát vào micro trên sân khấu",
+  "Trần Văn Hồng seated next to visiting college learners pointing at lyric sheets": "Trần Văn Hồng chỉ lời hát cho sinh viên ngồi bên cạnh",
+  "Student interviewer with gimbal talking to Lê Tiến Huy over glasses of tea": "Phóng viên sinh viên cầm thiết bị chống rung trò chuyện với Lê Tiến Huy bên chén trà",
+  "Artisan Lê Tiến Huy smiling attentively during the daytime rehearsal session": "Nghệ nhân Lê Tiến Huy chăm chú mỉm cười trong buổi tập ban ngày",
+  "Front row singers focused intently on lyric papers": "Các hội viên hàng đầu tập trung vào tờ lời hát",
+  "Trần Văn Hồng sorting lyric sheets across the club table": "Trần Văn Hồng sắp xếp lời hát trên bàn câu lạc bộ",
+  "Close-up of hands holding a printed Ví Giặm lyric sheet": "Cận cảnh đôi tay cầm tờ lời Ví Giặm",
+  "Wide shot of the entire Vinh Phú club singing in unison": "Toàn cảnh câu lạc bộ Vinh Phú hát đồng thanh",
+  "Trần Văn Hồng handing sheet papers to club singers across the table": "Trần Văn Hồng chuyền lời hát cho hội viên qua bàn",
+  "Artisan Trần Văn Hồng singing intently into microphone beside club members": "Nghệ nhân Trần Văn Hồng hát vào micro bên các hội viên",
+  "Printed lyric sheet titled Bác về thăm quê hương by NNƯT Trần Văn Hồng": "Tờ lời Bác về thăm quê hương do Nghệ nhân Ưu tú Trần Văn Hồng soạn",
+  "Second photographed page of Ví Giặm rehearsal lyrics dated 18/9/2024": "Trang lời Ví Giặm thứ hai ghi ngày 18/9/2024",
+  "Trần Văn Hồng conducting club singers in front rows": "Trần Văn Hồng bắt nhịp cho hội viên hàng đầu",
+  "Elders smiling and singing around wooden rehearsal tables": "Các hội viên cao tuổi mỉm cười và hát quanh bàn gỗ",
+  "Artisan Trần Văn Hồng introducing song background at Vinh Phú podium": "Nghệ nhân Trần Văn Hồng giới thiệu bối cảnh câu hát tại bục hội trường Vinh Phú",
+  "Reporter interviewing Major Lê Tiến Huy indoors at a wooden table": "Phóng viên phỏng vấn Thiếu tá Lê Tiến Huy bên bàn gỗ",
+  "Young students standing in Vinh Phú hall after rehearsal": "Sinh viên đứng trong hội trường Vinh Phú sau buổi tập",
+  "Major Lê Tiến Huy smiling attentively during a club rehearsal": "Thiếu tá Lê Tiến Huy chăm chú mỉm cười trong buổi tập",
+  "Trần Văn Hồng leaning down holding a microphone for two young schoolgirls": "Trần Văn Hồng cúi xuống đưa micro cho hai nữ sinh",
+  "Students seated across the Thái Hòa school courtyard facing the green stage banner": "Học sinh ngồi khắp sân trường Thái Hòa hướng về sân khấu",
+  "Primary school children holding lyric pages while Trần Văn Hồng conducts indoor choir": "Học sinh tiểu học cầm tờ lời khi Trần Văn Hồng dẫn dàn đồng ca trong hội trường",
+  "Wide view returning to the Vinh Phú club room in song": "Toàn cảnh trở lại phòng tập Vinh Phú đang vang tiếng hát",
+  "Student reporting team in Nghệ An holding equipment before field sessions": "Nhóm phóng viên sinh viên tại Nghệ An cầm thiết bị trước buổi tác nghiệp",
+  "English (UK)": "Tiếng Anh (Anh)",
+  "Tiếng Việt": "Tiếng Việt",
+  "Bác về thăm quê hương - Synchronized Lyrics & Karaoke Player": "Bác về thăm quê hương - Trình phát lời đồng bộ và hát theo nhạc",
+  "Vinh Phú Ward Ví Giặm Folk Singing Club gathers inside a neighbourhood meeting hall, holding printed sheets as Meritorious Artisan Trần Văn Hồng leads the melody.": "CLB Dân ca Ví Giặm phường Vinh Phú tụ họp tại hội trường khu dân cư, cầm lời in sẵn và hát theo Nghệ nhân Ưu tú Trần Văn Hồng.",
+  "Meritorious Artisan Trần Văn Hồng - longtime artisan and composer preserving and teaching Ví, Giặm Nghệ Tĩnh - speaking to the club floor.": "Nghệ nhân Ưu tú Trần Văn Hồng, người lâu năm bảo tồn, sáng tác và truyền dạy Ví, Giặm Nghệ Tĩnh, trò chuyện với các hội viên.",
+  "Major (Professional Serviceman) & Meritorious Artisan Lê Tiến Huy (born 1974, Đô Lương, Nghệ An) - professional soldier dedicated to preserving and teaching Ví, Giặm.": "Thiếu tá QNCN, Nghệ nhân Ưu tú Lê Tiến Huy (sinh năm 1974, Đô Lương, Nghệ An), quân nhân chuyên nghiệp gắn bó với bảo tồn và truyền dạy Ví, Giặm.",
+  "At Thái Hòa Primary School, Trần Văn Hồng leans down to guide young pupils as they step up to sing Ví Giặm into the microphone.": "Tại Trường Tiểu học Thái Hòa, Trần Văn Hồng cúi xuống hướng dẫn từng em nhỏ hát Ví Giặm vào micro.",
+  "Trần Văn Hồng standing before rows of club members at Vinh Phú Ward during an evening rehearsal session.": "Trần Văn Hồng đứng trước các hàng hội viên trong buổi tập tối tại phường Vinh Phú.",
+  "View from the rear table looking across the Vinh Phú rehearsal hall toward the stage banner.": "Góc nhìn từ bàn cuối hội trường Vinh Phú hướng về phông sân khấu.",
+  "Senior members share warm expressions and follow melodies word for word across long wooden tables.": "Các hội viên cao tuổi vui vẻ theo từng câu hát dọc những dãy bàn gỗ.",
+  "Glasses of iced tea, plates of tangerines, and hand-copied verses sit between singers along the front wooden table.": "Chén trà đá, đĩa quýt và lời hát chép tay đặt giữa các hội viên dọc bàn đầu.",
+  "Looking toward the rear corner of the Vinh Phú hall where stacked extra chairs sit beneath wall motto banners.": "Góc cuối hội trường Vinh Phú với những chồng ghế dự phòng dưới khẩu hiệu trên tường.",
+  "Major (Professional Serviceman) & Meritorious Artisan Lê Tiến Huy (born 1974, Đô Lương, Nghệ An) during his morning interview.": "Thiếu tá QNCN, Nghệ nhân Ưu tú Lê Tiến Huy (sinh năm 1974, Đô Lương, Nghệ An) trong buổi phỏng vấn sáng.",
+  "Meritorious Artisan Trần Văn Hồng leading the evening session in Vinh Phú Ward, guiding singers of all ages.": "Nghệ nhân Ưu tú Trần Văn Hồng dẫn buổi tập tối tại phường Vinh Phú, hướng dẫn người hát ở nhiều độ tuổi.",
+  "Trần Văn Hồng leans in closely at the table to guide visiting university students through every line and beat of Ví Giặm.": "Trần Văn Hồng ghé sát bàn, hướng dẫn sinh viên từng câu chữ và nhịp hát Ví Giặm.",
+  "Standing beside the hall backdrop, Trần Văn Hồng explains rhythm and breath before launching the chorus.": "Đứng bên phông hội trường, Trần Văn Hồng giải thích nhịp và cách lấy hơi trước khi bắt vào đồng ca.",
+  "Visiting student learners sit alongside Trần Văn Hồng and senior club members during the Vinh Phú rehearsal.": "Sinh viên ngồi cạnh Trần Văn Hồng và các hội viên cao tuổi trong buổi tập tại Vinh Phú.",
+  "Two generations across the rehearsal room: club elders in scarlet and green share the hall as teachers lead from the front.": "Hai thế hệ cùng tập hát: các hội viên cao tuổi mặc áo đỏ, xanh hướng về người dẫn ở phía trước.",
+  "Student reporters standing beside Major Lê Tiến Huy during daytime field documentation in Nghệ An.": "Nhóm phóng viên sinh viên đứng bên Thiếu tá Lê Tiến Huy trong buổi tác nghiệp ban ngày tại Nghệ An.",
+  "Plate 01 - The Vinh Phú club room seen from the rear tables, packed shoulder-to-shoulder as every participant holds printed lyrics.": "Ảnh 01 - Góc nhìn từ bàn cuối phòng tập Vinh Phú đông kín người, ai cũng cầm lời hát in sẵn.",
+  "Plate 02 - Standing beside the front tables, the instructor counts every phrase with open hand gestures so no voice rushes the beat.": "Ảnh 02 - Đứng cạnh bàn đầu, người hướng dẫn dùng cử chỉ bàn tay đếm từng câu để không ai hát vội nhịp.",
+  "Plate 03 - Meritorious Artisan Trần Văn Hồng stands onstage with a wireless microphone to lead the club’s collective ví opening phrase.": "Ảnh 03 - Nghệ nhân Ưu tú Trần Văn Hồng đứng trên sân khấu, cầm micro không dây hát dẫn câu ví mở đầu cho cả phòng.",
+  "Plate 04 - Up close at the front desk, Artisan Trần Văn Hồng sits between student visitors to trace dialect stresses word by word.": "Ảnh 04 - Ở bàn đầu, Trần Văn Hồng ngồi giữa các sinh viên, chỉ cách nhấn giọng địa phương từng chữ.",
+  "Plate 05 - Earlier that day, Major Lê Tiến Huy met with student reporters across tea glasses to recount decades balancing military life and heritage teaching.": "Ảnh 05 - Buổi sáng cùng ngày, Thiếu tá Lê Tiến Huy gặp nhóm phóng viên sinh viên bên chén trà, kể chuyện nhiều năm cân bằng nhiệm vụ quân ngũ và truyền dạy di sản.",
+  "Plate 06 - Listening intently during practice, Lê Tiến Huy observes how newer voices shape each traditional inflection.": "Ảnh 06 - Chăm chú lắng nghe trong buổi tập, Lê Tiến Huy quan sát cách người mới học thể hiện từng luyến láy truyền thống.",
+  "Plate 07 - Along the front bench, club elders follow printed sheets line by line without instrumental backing track.": "Ảnh 07 - Dọc bàn đầu, các hội viên cao tuổi theo từng dòng lời in, không có nhạc đệm.",
+  "Plate 08 - Between takes, Trần Văn Hồng reviews loose lyric sheets with club organizers beside a glass teapot.": "Ảnh 08 - Giữa các lượt ghi hình, Trần Văn Hồng cùng người tổ chức xem lại tờ lời hát bên ấm trà thủy tinh.",
+  "Plate 09 - Fingers trace accented ‘ơ’ bridge syllables printed directly onto the verse sheet so learners know where to extend a breath.": "Ảnh 09 - Ngón tay chỉ chữ “ơ” đệm hơi in trong lời để người học biết chỗ kéo dài hơi thở.",
+  "Plate 10 - By evening’s close, dozens of club singers fill the neighborhood hall in sustained unison.": "Ảnh 10 - Cuối buổi tối, hàng chục hội viên hòa giọng ngân vang khắp hội trường khu dân cư.",
+  "Plate 11 - Artisan Trần Văn Hồng passes newly printed lyric copies directly across the front bench tea service.": "Ảnh 11 - Nghệ nhân Trần Văn Hồng chuyền tận tay những tờ lời mới in qua bàn trà hàng đầu.",
+  "Plate 12 - Open-hand timing cues connect lead vocal phrasing with club elders in red velvet.": "Ảnh 12 - Cử chỉ bàn tay nối nhịp câu hát dẫn với dàn hội viên cao tuổi mặc áo nhung đỏ.",
+  "Sheet 01: Printed lyric sheet for 'Bác về thăm quê hương', authored by NNƯT Trần Văn Hồng with explicit 'ơ' breathing cues printed right inside the verse.": "Bản in 01: Lời Bác về thăm quê hương do Nghệ nhân Ưu tú Trần Văn Hồng soạn, có chữ “ơ” đánh dấu chỗ đệm hơi ngay trong câu hát.",
+  "Sheet 02: Continuation lyric page dated 18 September 2024, mixing Giặm meter with regional verses sung at community gatherings.": "Bản in 02: Trang lời tiếp theo ghi ngày 18/9/2024, kết hợp nhịp giặm và các câu hát địa phương trong sinh hoạt cộng đồng.",
+  "Trần Văn Hồng counting tempo in front of the entire seated Vinh Phú rehearsal room.": "Trần Văn Hồng đếm nhịp trước cả phòng tập Vinh Phú.",
+  "Club members share smiles and follow melodic turns line by line across wooden benches.": "Các hội viên mỉm cười, theo từng câu luyến láy dọc những dãy bàn gỗ.",
+  "Before a phrase begins, Trần Văn Hồng sets the emotional setting for the singers.": "Trước khi cất giọng, Trần Văn Hồng giúp người hát hình dung bối cảnh cảm xúc của câu ca.",
+  "Student interviewers speak with Lê Tiến Huy over glasses of tea about balancing military duty and community club instruction.": "Phóng viên sinh viên trò chuyện với Lê Tiến Huy bên chén trà về nhiệm vụ quân ngũ và việc truyền dạy tại câu lạc bộ.",
+  "After evening rehearsal, student visitors stand beside club hosts in the hall before locking up.": "Sau buổi tập tối, sinh viên chụp cùng người đón tiếp tại hội trường trước lúc đóng cửa.",
+  "Thiếu tá QNCN Lê Tiến Huy listening attentively during rehearsal practice to help young learners refine dialect intonation.": "Thiếu tá QNCN Lê Tiến Huy chăm chú lắng nghe trong buổi tập để giúp người trẻ sửa ngữ điệu địa phương.",
+  "Artisan Trần Văn Hồng smiles and leans down with a microphone so two primary school girls at Thái Hòa can sing their lines clearly.": "Nghệ nhân Trần Văn Hồng mỉm cười, cúi xuống đưa micro để hai nữ sinh Tiểu học Thái Hòa hát rõ từng câu.",
+  "Hundreds of primary students sit in orderly courtyard rows under shade trees facing the outdoor Ví Giặm stage.": "Hàng trăm học sinh tiểu học ngồi thành hàng dưới bóng cây, hướng về sân khấu Ví Giặm ngoài trời.",
+  "Under a bright Dong Son drum mural inside the Thái Hòa hall, Artisan Trần Văn Hồng conducts primary school boys and girls line by line.": "Dưới bức tranh trống đồng Đông Sơn trong hội trường Thái Hòa, Nghệ nhân Trần Văn Hồng dẫn các em học sinh hát từng câu.",
+  "Back at Vinh Phú Ward: evening rehearsal closes as dozens of older residents hold one final chorus together.": "Trở lại phường Vinh Phú: buổi tập tối khép lại bằng câu đồng ca cuối cùng của hàng chục hội viên cao tuổi."
+};
 
   const VI = {
+    // Shared publication and fallback controls
+    "ui.skip": "Đến nội dung chính",
+    "ui.skipNotes": "Đến ghi chép thực địa",
+    "ui.motto": "Lặng thầm hiện diện, bền bỉ vươn lên.",
+    "ui.home": "Trang chủ",
+    "ui.rewind": "Nhìn lại",
+    "ui.human": "Con người",
+    "ui.culture": "Văn hóa",
+    "ui.food": "Ẩm thực",
+    "ui.business": "Kinh doanh",
+    "ui.about": "Về chúng tôi",
+    "ui.subscribe": "Đăng ký",
+    "ui.brand": "Âm vang Nghệ An",
+    "ui.openFilm": "Mở phim đầy đủ",
+    "ui.openLead": "Mở bản hát dẫn",
+    "ui.openChorus": "Mở bản đồng ca",
+    "ui.previous": "← Ảnh trước",
+    "ui.next": "Ảnh tiếp →",
+
     // Publication & Article Header
     'nav.open': '<span>00</span> Mở đầu',
     'nav.stakes': '<span>01</span> Thách thức',
@@ -14,7 +160,7 @@
     'nav.next': '<span>06</span> Thế hệ mới',
     'nav.notes': 'Ghi chép thực địa <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
     'nav.backFeature': '← Quay lại bài báo',
-    'badge.feature': 'Bài chuyên đề Rewind',
+    'badge.feature': 'Bài chuyên đề Nhìn lại',
     'meta.edited': 'Cập nhật lúc',
     'meta.time': '18 Thg 12 2026 · 00:01 ICT',
 
@@ -45,7 +191,7 @@
     // Prologue
     'pro.eyebrow': 'Mở đầu · Phòng tập hát',
     'pro.title': 'Một căn phòng <em>đầy tiếng hát</em>',
-    'pro.lead': 'Bên trong hội trường sinh hoạt của Câu lạc bộ Dân ca Ví Giặm phường Vinh Phú, người dân địa phương tụ họp đều đặn để tập lại những làn điệu quê hương. Gắn kết bởi niềm say mê dân ca, phần lớn thành viên đã bước qua tuổi trung niên và cao tuổi, chỉ có lác đếm vài gương mặt trẻ.',
+    'pro.lead': 'Bên trong hội trường sinh hoạt của Câu lạc bộ Dân ca Ví Giặm phường Vinh Phú, người dân địa phương tụ họp đều đặn để tập lại những làn điệu quê hương. Gắn kết bởi niềm say mê dân ca, phần lớn thành viên đã bước qua tuổi trung niên và cao tuổi, chỉ có lác đác vài gương mặt trẻ.',
     'pro.p2': 'Bắt nguồn từ những câu hò lao động sông nước Nghệ An – Hà Tĩnh dọc dòng sông Lam, <em>Ví</em> (hát tự do giàu chất trữ tình) và <em>Giặm</em> (nói – hát nhịp nhàng) đã được UNESCO ghi danh là Di sản văn hóa phi vật thể đại diện của nhân loại năm 2014.',
     'pro.stat1': 'Năm UNESCO ghi danh Dân ca Ví, Giặm Nghệ Tĩnh (Quyết định 9.COM/10.46)',
     'pro.stat2num': 'Hơn 10 năm',
@@ -149,8 +295,8 @@
     'st1.viz': 'Đường biên độ hòa thanh chuyển động theo tiếng hát dàn đồng ca',
     'st2.idx': 'Trạm 02',
     'st2.h': 'Tự thu âm câu hát của bạn',
-    'st2.lead': 'Bấm Ghi âm, bật track đồng thanh bên cạnh (khuyên dùng tai nghe để giữ bản thu sạch) và thử giữ chuẩn chỗ đệm hơi <span lang="vi">“ơ”</span>. Ghi tối đa 30 giây.',
-    'st2.priv': 'Bản ghi âm chỉ lưu cục bộ trong tab trình duyệt này cho đến khi bạn bấm Lưu file.',
+    'st2.lead': 'Bấm Ghi âm, bật bản thu đồng thanh bên cạnh (khuyên dùng tai nghe để giữ bản thu sạch) và thử giữ chuẩn chỗ đệm hơi <span lang="vi">“ơ”</span>. Ghi tối đa 30 giây.',
+    'st2.priv': 'Bản ghi âm chỉ lưu cục bộ trong tab trình duyệt này cho đến khi bạn bấm Lưu âm thanh.',
     'st2.rec': 'Bắt đầu ghi âm',
     'st2.save': '<svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14m-6-6 6 6 6-6"/></svg> Lưu âm thanh',
     'st2.discard': 'Xóa bản thu',
@@ -246,7 +392,7 @@
     'fn.fm4': '<span class="outline-time">01:10–01:35</span> Phía sau mỗi đêm diễn',
     'fn.fm4l': '<li>Sổ ghi chép lời hát, tự túc kinh phí đi lại và chia sẻ thẳng thắn của nghệ nhân.</li>',
     'fn.fm5': '<span class="outline-time">01:35–01:55</span> Câu hỏi bỏ ngỏ',
-    'fn.fm5l': '<li>Thu dọn tập lời bên dãy ghế trống cuối buổi; tiếng hát đồng ca khép lại credit.</li>',
+    'fn.fm5l': '<li>Thu dọn tập lời bên dãy ghế trống cuối buổi; tiếng hát đồng ca khép lại phần danh đề.</li>',
     'fn.h4': 'Nguồn đối chiếu &amp; Xem thêm',
     'fn.src1': '<span>UNESCO</span> Quyết định 9.COM/10.46 - Ghi danh Dân ca Ví, Giặm Nghệ Tĩnh (2014) ↗',
     'fn.src2': '<span>Đài PT-TH Nghệ An</span> Phóng sự về Nghệ nhân Ưu tú Trần Văn Hồng truyền dạy câu hát ↗',
@@ -277,6 +423,140 @@
     'fn.qa6a': 'Có nhiều kỷ niệm vui khi học viên hát sai theo cách riêng khiến người dạy bật cười, nhưng cũng có những kỷ niệm sâu sắc như ôn luyện cho học viên thi đỗ vào trường văn hóa nghệ thuật chuyên ngành dân ca ví dặm, hay những tình cảm, sự trân trọng của phụ huynh và học viên dành cho người truyền dạy.'
   };
 
+  // Bind the remaining article blocks before caching their English originals.
+  // Translate leaf content only so interactive buttons and media keep their listeners.
+  function bindTranslations() {
+    const bindings = {
+  ".school-video-card:nth-child(1) figcaption": "sch.v1",
+  ".school-video-card:nth-child(2) figcaption": "sch.v2",
+  "#classroom .section-header .eyebrow": "cls.eyebrow",
+  "#classroom-title": "cls.title",
+  "#classroom .section-intro": "cls.intro",
+  ".method-prose h3": "meth.h",
+  ".method-prose p:nth-of-type(1)": "meth.p1",
+  ".method-prose p:nth-of-type(2)": "meth.p2",
+  ".method-visual-pair figure:nth-child(1) figcaption": "meth.sh1",
+  ".method-visual-pair figure:nth-child(2) figcaption": "meth.sh2",
+  "#practice .section-header .eyebrow": "prc.eyebrow",
+  "#practice-title": "prc.title",
+  "#practice .section-intro": "prc.intro",
+  ".studio-station:nth-child(1) .station-idx": "st1.idx",
+  ".studio-station:nth-child(1) .station-header h3": "st1.h",
+  "[data-studio-audio=\"lead\"] .track-top strong": "st1.t1",
+  "[data-studio-audio=\"lead\"] .track-top span": "st1.s1",
+  ".lyric-gloss": "st1.gloss",
+  "[data-studio-audio=\"chorus\"] .track-top strong": "st1.t2",
+  "[data-studio-audio=\"chorus\"] .track-top span": "st1.s2",
+  ".viz-hint": "st1.viz",
+  "[data-recorder] .station-idx": "st2.idx",
+  "[data-recorder] .station-header h3": "st2.h",
+  "#record-note": "st2.lead",
+  ".privacy-note": "st2.priv",
+  ".record-button span": "st2.rec",
+  ".take-save": "st2.save",
+  ".take-discard": "st2.discard",
+  "#sacrifices .eyebrow": "sac.eyebrow",
+  "#sacrifices-title": "sac.title",
+  ".sacrifices-copy > p:nth-of-type(2)": "sac.p1",
+  ".sacrifices-copy > p:nth-of-type(3)": "sac.p2",
+  ".sacrifices-copy > p:nth-of-type(4)": "sac.p3",
+  ".sacrifices-copy blockquote": "sac.quote",
+  ".stipend-callout .callout-label": "sac.boxL",
+  ".stipend-callout p": "sac.boxP",
+  "#sacrifices .video-feature figcaption": "sac.vc",
+  "#next-verse .section-header .eyebrow": "nxt.eyebrow",
+  "#next-title": "nxt.title",
+  "#next-verse .section-intro": "nxt.intro",
+  ".school-feature-head .panel-tag": "sch.tag",
+  ".school-feature-head h3": "sch.h",
+  ".school-feature-head > div > p:not(.panel-tag)": "sch.p",
+  ".outside-box .callout-label": "sch.outL",
+  ".outside-box p": "sch.outP",
+  ".outside-box a": "sch.outA",
+  ".closing-panoramic figcaption": "cls.f17",
+  ".closing-synthesis blockquote": "cls.q",
+  ".closing-text p:nth-child(1)": "cls.p1",
+  ".closing-text p:nth-child(2)": "cls.p2",
+  ".final-coda": "cls.coda",
+  "#sing-along .eyebrow": "sng.eyebrow",
+  "#sing-along .section-intro": "sng.intro",
+  ".poll-intro .eyebrow": "pol.eyebrow",
+  "#poll-title": "pol.title",
+  ".poll-intro > p:not(.eyebrow)": "pol.intro",
+  "[data-poll] legend": "pol.leg",
+  ".poll-submit": "pol.btn",
+  ".poll-note": "pol.note",
+  ".poll-hint": "pol.hint",
+  ".story-end [data-reprise]": "end.rep",
+  ".story-end a[href=\"field-notes.html\"]": "end.notes",
+  ".story-end a:last-child": "end.top",
+  ".site-foot p": "ft.sub",
+  ".site-foot a[href=\"field-notes.html\"]": "ft.notes",
+  "#tab-step-1 strong": "tab1.t",
+  "#tab-step-1 small": "tab1.s",
+  "#panel-step-1 .media-caption": "s1.cap",
+  "#panel-step-1 .panel-tag": "s1.tag",
+  "#panel-step-1 .step-detail h3": "s1.h",
+  "#panel-step-1 .step-detail > p:not(.panel-tag)": "s1.p",
+  ".studio-photo-banner figure:nth-child(1) figcaption": "stu.p1",
+  ".sacrifices-strip figure:nth-child(1) figcaption": "sac.f11",
+  ".school-mosaic figure:nth-child(1) figcaption": "sch.f14",
+  ".poll-choice:nth-of-type(1) span": "pol.o1",
+  ".result-row:nth-child(1) .result-label span": "pol.r1",
+  "#tab-step-2 strong": "tab2.t",
+  "#tab-step-2 small": "tab2.s",
+  "#panel-step-2 .media-caption": "s2.cap",
+  "#panel-step-2 .panel-tag": "s2.tag",
+  "#panel-step-2 .step-detail h3": "s2.h",
+  "#panel-step-2 .step-detail > p:not(.panel-tag)": "s2.p",
+  ".studio-photo-banner figure:nth-child(2) figcaption": "stu.p2",
+  ".sacrifices-strip figure:nth-child(2) figcaption": "sac.f12",
+  ".school-mosaic figure:nth-child(2) figcaption": "sch.f15",
+  ".poll-choice:nth-of-type(2) span": "pol.o2",
+  ".result-row:nth-child(2) .result-label span": "pol.r2",
+  "#tab-step-3 strong": "tab3.t",
+  "#tab-step-3 small": "tab3.s",
+  "#panel-step-3 .media-caption": "s3.cap",
+  "#panel-step-3 .panel-tag": "s3.tag",
+  "#panel-step-3 .step-detail h3": "s3.h",
+  "#panel-step-3 .step-detail > p:not(.panel-tag)": "s3.p",
+  ".studio-photo-banner figure:nth-child(3) figcaption": "stu.p3",
+  ".sacrifices-strip figure:nth-child(3) figcaption": "sac.f13",
+  ".school-mosaic figure:nth-child(3) figcaption": "sch.f16",
+  ".poll-choice:nth-of-type(3) span": "pol.o3",
+  ".result-row:nth-child(3) .result-label span": "pol.r3",
+  "#panel-step-1 .callout-label": "s1.boxLabel",
+  "#panel-step-1 .field-callout p": "s1.boxP",
+  ".secondary-clip-row > span": "s3.wide"
+};
+    Object.entries(bindings).forEach(([selector, key]) => {
+      document.querySelectorAll(selector).forEach(el => { el.dataset.t = key; });
+    });
+    const shared = {
+  "Skip to main story": "ui.skip",
+  "Skip to notes": "ui.skipNotes",
+  "Invisible, yet Invincible.": "ui.motto",
+  "Home": "ui.home",
+  "Rewind": "ui.rewind",
+  "Human": "ui.human",
+  "Culture": "ui.culture",
+  "Food": "ui.food",
+  "Business": "ui.business",
+  "About Us": "ui.about",
+  "Subscribe": "ui.subscribe",
+  "Echoes of Nghệ An": "ui.brand",
+  "Open the full film": "ui.openFilm",
+  "Open lead audio": "ui.openLead",
+  "Open chorus audio": "ui.openChorus",
+  "← Previous": "ui.previous",
+  "Next →": "ui.next"
+};
+    document.querySelectorAll('.pub-nav a, .pub-subscribe, .pub-brand > span, .brand-name, .skip, .lightbox-nav button, #documentary video a, [data-studio-audio] audio a').forEach(el => {
+      const key = shared[el.textContent.trim()];
+      if (key && !el.dataset.t) el.dataset.t = key;
+    });
+  }
+
   let current = 'en';
   try {
     const saved = localStorage.getItem(STORE_KEY);
@@ -287,6 +567,9 @@
     current = lang === 'vi' ? 'vi' : 'en';
     try { localStorage.setItem(STORE_KEY, current); } catch (_) {}
     document.documentElement.lang = current;
+    document.title = current === 'vi'
+      ? (document.body.classList.contains('notes-page') ? 'Ghi chép thực địa & Nguồn tư liệu | Under the Radar' : 'Âm vang Nghệ An: Cuộc giữ gìn thầm lặng cho Ví Giặm | Under the Radar')
+      : englishTitle;
 
     document.querySelectorAll('[data-t]').forEach(el => {
       const key = el.dataset.t;
@@ -296,6 +579,22 @@
       } else if (Object.hasOwn(VI, key)) {
         el.innerHTML = VI[key];
       }
+    });
+
+    document.querySelectorAll('[aria-label], [alt], [title], [data-caption]').forEach(el => {
+      if (!cacheAttrsEn.has(el)) {
+        cacheAttrsEn.set(el, Object.fromEntries(['aria-label', 'alt', 'title', 'data-caption']
+          .filter(attr => el.hasAttribute(attr)).map(attr => [attr, el.getAttribute(attr)])));
+      }
+      Object.entries(cacheAttrsEn.get(el)).forEach(([attr, english]) => {
+        el.setAttribute(attr, current === 'vi' ? (ATTR_VI[english] || english) : english);
+      });
+    });
+    document.querySelectorAll('track[srclang="en"]').forEach(track => {
+      track.label = current === 'vi' ? 'Tiếng Anh' : 'English captions';
+    });
+    document.querySelectorAll('video').forEach(video => {
+      for (const track of video.textTracks) track.mode = track.language === current ? 'showing' : 'disabled';
     });
 
     document.querySelectorAll('[data-t-cap]').forEach(el => {
@@ -321,6 +620,7 @@
   window.setEchoesLang = applyLang;
 
   document.addEventListener('DOMContentLoaded', () => {
+    bindTranslations();
     document.querySelectorAll('[data-lang-pick]').forEach(btn => {
       btn.addEventListener('click', () => applyLang(btn.dataset.langPick));
     });
