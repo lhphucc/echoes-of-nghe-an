@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Echoes of Nghệ An | Under the Radar</title>
-  <meta name="description" content="Beyond the festival stages, local artisans and folk singing enthusiasts face the quiet challenges of keeping Ví Giặm alive and passing it on to a new generation.">
+  <meta name="description" content="Hear how Ví and Giặm folk songs are passed on at rehearsals and in schools, and learn to sing along.">
   <meta name="theme-color" content="#fff8ea">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Echoes of Nghệ An: The Untold Fight for Ví Giặm">
-  <meta property="article:modified_time" content="2026-12-18T15:30:00+07:00">
-  <meta property="og:description" content="Beyond the festival stages, local artisans and folk singing enthusiasts face the quiet challenges of keeping Ví Giặm alive and passing it on to a new generation.">
+  <meta property="og:title" content="Echoes of Nghệ An: How a Folk Song Is Passed On">
+  <meta property="article:modified_time" content="2026-12-18T16:04:00+07:00">
+  <meta property="og:description" content="Hear how Ví and Giặm folk songs are passed on at rehearsals and in schools, and learn to sing along.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/under-the-radar-logo.png" type="image/png">
   <link rel="preload" as="image" href="assets/club-hall-wide.jpg">
@@ -26,7 +26,7 @@
 <body id="top" class="feature-page">
   <a class="skip" href="#main">Skip to main story</a>
   <div class="paper-grain" aria-hidden="true"></div>
-  <div class="pointer-halo" aria-hidden="true"></div>
+  <audio id="opening-ambience" src="assets/vi-giam-ambience.mp3" preload="none" hidden></audio>
 
   <!-- SITE-WIDE PUBLICATION HEADER (UNDER THE RADAR) -->
   <header class="pub-header" aria-label="Under the Radar site navigation">
@@ -62,19 +62,20 @@
       <details class="chapter-menu">
         <summary data-t="nav.contents">Contents</summary>
         <div class="desktop-nav">
-          <a href="#prologue" data-t="nav.open"><span>00</span> Opening</a>
-          <a href="#documentary" data-t="nav.film">Film</a>
-          <a href="#stakes" data-t="nav.stakes"><span>01</span> The Stakes</a>
-          <a href="#hall-gallery" data-t="nav.hall"><span>02</span> Inside the Hall</a>
-          <a href="#classroom" data-t="nav.method"><span>03</span> The Method</a>
-          <a href="#practice" data-t="nav.practice"><span>04</span> Try the Melody</a>
-          <a href="#sacrifices" data-t="nav.work"><span>05</span> The Work</a>
-          <a href="#next-verse" data-t="nav.next"><span>06</span> Next Verse</a>
+          <a href="#prologue" data-t="nav.open">The tradition</a>
+          <a href="#documentary" data-t="nav.film">Short film</a>
+          <a href="#hall-gallery" data-t="nav.hall">Photo gallery</a>
+          <a href="#classroom" data-t="nav.method">Learn a verse</a>
+          <a href="#practice" data-t="nav.practice">Try singing</a>
           <a href="#sing-along" data-t="nav.song">Sing along</a>
-          <a href="#poll" data-t="nav.poll">Reader poll</a>
+          <a href="#stakes" data-t="nav.stakes">The people</a>
+          <a href="#sacrifices" data-t="nav.work">Keeping the club going</a>
+          <a href="#next-verse" data-t="nav.next">In schools</a>
+          <a href="#poll" data-t="nav.poll">Your choice</a>
         </div>
       </details>
       <div class="head-end">
+        <button type="button" class="ambience-stop" data-ambience-stop data-t="hero.stop" hidden>Stop background sound</button>
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn is-active" data-lang-pick="en" aria-pressed="true" title="English (UK)">
             <svg class="flag-icon" viewBox="0 0 60 36" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0,0 60,36 M60,0 0,36" stroke="#fff" stroke-width="6"/><path d="M0,0 60,36 M60,0 0,36" stroke="#C8102E" stroke-width="3.5"/><path d="M30,0 v36 M0,18 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v36 M0,18 h60" stroke="#C8102E" stroke-width="6"/></svg>
@@ -89,7 +90,7 @@
         <p class="last-edited" aria-label="Last edited timestamp">
           <span class="dot-live" aria-hidden="true"></span>
           <span data-t="meta.edited">Last edited</span>
-          <time datetime="2026-12-18T15:30:00+07:00" data-t="meta.time">18 Dec 2026 · 15:30 ICT</time>
+          <time datetime="2026-12-18T16:04:00+07:00" data-t="meta.time">18 Dec 2026 · 16:04 ICT</time>
         </p>
       </div>
     </div>
@@ -98,96 +99,49 @@
   <main id="main">
     <!-- ==================== HERO SUNLIT COVER STAGE ==================== -->
     <section class="hero" aria-labelledby="title">
-      <div class="sun-bloom" aria-hidden="true"></div>
-      <canvas id="lam-canvas" class="lam-canvas" aria-hidden="true"></canvas>
-      <div class="hero-backdrop" aria-hidden="true">
-        <img src="assets/club-hall-wide.jpg" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
-      </div>
-      <div class="hero-scrim" aria-hidden="true"></div>
-
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" data-t="hero.eyebrow">Vinh Phú Ward, Nghệ An · UNESCO Heritage 2014</p>
-          <h1 id="title" class="hero-title" data-t="hero.title" aria-label="Echoes of Nghệ An: The Untold Fight for Ví Giặm">
+          <p class="eyebrow" data-t="hero.eyebrow">Ví and Giặm folk songs</p>
+          <h1 id="title" class="hero-title" data-t="hero.title" aria-label="Echoes of Nghệ An">
             <span class="title-line"><span>Echoes of</span></span>
             <span class="title-line"><span lang="vi"><em>Nghệ An</em></span></span>
           </h1>
-          <p class="hero-sub" data-t="hero.sub">The untold fight for <span lang="vi">Ví Giặm</span></p>
-          <p class="hero-sapo" data-t="hero.sapo">At a folk singing club in Vinh Phú, most singers are middle-aged or older. Who will learn Ví and Giặm and carry them on?</p>
-
-          <div class="hero-player" data-player>
-            <audio preload="metadata" src="assets/rehearsal-opening.mp3" aria-label="Opening chorus from the Vinh Phú rehearsal"></audio>
-            <div class="player-row">
-              <button type="button" class="play-btn" aria-pressed="false" aria-label="Play opening Ví Giặm field recording">
-                <span class="play-icon" aria-hidden="true">
-                  <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.2v13.6L19 12 8 5.2Z"/></svg>
-                  <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/></svg>
-                </span>
-                <span class="play-copy">
-                  <span class="play-kicker" data-t="hero.listenKicker">Field recording · Vinh Phú</span>
-                  <span class="play-label" data-t="hero.listenLabel">Listen to the chorus</span>
-                </span>
-              </button>
-              <span class="duration" aria-live="off">0:00 / 0:20</span>
-            </div>
-            <div class="waveform-stage">
-              <canvas class="wave-spectrum" width="520" height="44" aria-hidden="true"></canvas>
-              <input class="scrubber" type="range" min="0" max="20" step="0.05" value="0" aria-label="Seek opening field recording" disabled>
-            </div>
-            <p class="player-status" role="status" hidden></p>
-          </div>
+          <p class="hero-sub" data-t="hero.sub">How a folk song is passed on</p>
+          <p class="hero-sapo" data-t="hero.sapo">Step into a rehearsal in Vinh Phú. Hear how a verse is shaped, then try singing it yourself.</p>
 
           <div class="hero-actions">
-            <a class="cta-primary" href="#prologue"><span data-t="hero.cta">Begin reading</span> <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
-            <a class="hero-film-link" href="#documentary" data-t="hero.watch">Watch the film</a>
+            <a class="cta-primary" href="#prologue" data-enter-story><span data-t="hero.cta">Explore the story</span> <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
+            <a class="hero-film-link" href="#practice" data-enter-story data-t="hero.practice">Try singing</a>
           </div>
         </div>
 
-        <div class="hero-stage" aria-label="Documentary photography stack from Vinh Phú Club and Nghệ An">
+        <div class="hero-stage" aria-label="Field photograph from the Vinh Phú rehearsal">
           <figure class="hero-card hero-card--main">
             <a href="assets/club-hall-wide.jpg" data-gallery-trigger data-caption="Vinh Phú Ward Ví Giặm Folk Singing Club gathers inside a neighbourhood meeting hall, holding printed sheets as Meritorious Artisan Trần Văn Hồng leads the melody.">
-              <img src="assets/club-hall-wide.jpg" width="1600" height="900" alt="Wide view inside the Vinh Phú Ward Ví Giặm club rehearsal hall" decoding="async">
+              <img src="assets/club-hall-wide.jpg" width="1600" height="900" alt="Wide view inside the Vinh Phú Ward Ví Giặm club rehearsal hall" decoding="async" fetchpriority="high">
             </a>
             <figcaption data-t="hero.c1"><span>01</span> Vinh Phú Ward Rehearsal Hall</figcaption>
           </figure>
-
-          <figure class="hero-card hero-card--kids">
-            <a href="assets/school-hong-girls-mic.jpg" data-gallery-trigger data-caption="At Thái Hòa Primary School, Trần Văn Hồng leans down to guide young pupils as they step up to sing Ví Giặm into the microphone.">
-              <img src="assets/school-hong-girls-mic.jpg" width="1280" height="720" alt="Meritorious Artisan Trần Văn Hồng smiling as two primary school girls hold printed sheets" decoding="async">
-            </a>
-            <figcaption data-t="hero.c4"><span>04</span> Thái Hòa School Outreach</figcaption>
-          </figure>
-          <figure class="hero-card hero-card--hong">
-            <a href="assets/hong-portrait-mic.jpg" data-gallery-trigger data-caption="Meritorious Artisan Trần Văn Hồng - longtime artisan and composer preserving and teaching Ví, Giặm Nghệ Tĩnh - speaking to the club floor.">
-              <img src="assets/hong-portrait-mic.jpg" width="1200" height="900" alt="Meritorious Artisan Trần Văn Hồng holding a microphone in his white polo shirt" decoding="async">
-            </a>
-            <figcaption data-t="hero.c2"><span>02</span> Artisan Trần Văn Hồng</figcaption>
-          </figure>
-
-          <figure class="hero-card">
-            <a href="assets/table-teacups-singing.jpg" data-gallery-trigger data-caption="Club members read printed lyrics around a wooden table in Vinh Phú.">
-              <img src="assets/table-teacups-singing.jpg" width="1280" height="720" alt="Singers read printed lyrics beside tea and fruit" decoding="async">
-            </a>
-            <figcaption data-t="hero.rehearsalSheet">The printed words</figcaption>
-          </figure>
-
-          <p class="hero-photo-help" data-t="ui.photoHelp">Select any photo to enlarge it.</p>
         </div>
       </div>
-
+      <nav class="cover-guide" aria-label="Ways to explore the story">
+        <div class="wrap cover-guide-inner">
+          <a data-enter-story href="#documentary"><span data-t="hero.guideWatch">Watch the rehearsal</span><span class="cover-guide-meta">3:01</span></a>
+          <a data-enter-story href="#classroom"><span data-t="hero.guideLearn">Learn a verse</span><span aria-hidden="true">↘</span></a>
+          <a data-enter-story href="#sing-along"><span data-t="hero.guideSing">Sing with the lyrics</span><span aria-hidden="true">↘</span></a>
+        </div>
+      </nav>
     </section>
 
     <article aria-label="Echoes of Nghệ An longform documentary">
-      <!-- ==================== PROLOGUE: A ROOM FULL OF VOICES ==================== -->
       <section class="prologue paper-surface section-space" id="prologue" aria-labelledby="prologue-title">
         <div class="wrap">
           <div class="editorial-opener">
             <div class="opener-meta">
-              <p class="eyebrow" data-t="pro.eyebrow">Prologue · The Rehearsal Hall</p>
-              <h2 id="prologue-title" class="section-heading" data-t="pro.title">A room full <em>of voices</em></h2>
-              <p class="lead-para" data-t="pro.lead">At the Vinh Phú folk singing club, singers follow printed lyrics around rows of wooden tables. Most are middle-aged or older. Few young people join the rehearsal.</p>
+              <p class="eyebrow" data-t="pro.eyebrow">Vinh Phú · Nghệ An</p>
+              <h2 id="prologue-title" class="section-heading" data-t="pro.title">Songs from <em>everyday life</em></h2>
+              <p class="lead-para" data-t="pro.lead">At the Vinh Phú club, singers gather around wooden tables with printed lyrics. Listen for the person who leads a phrase and the room that sings it back.</p>
               <p data-t="pro.p2">Ví and Giặm grew out of daily life in Nghệ An and Hà Tĩnh. People sang during work and while lulling children to sleep. <a href="https://ich.unesco.org/en/RL/vi-and-gim-folk-songs-of-ngh-tnh-01008">UNESCO added the songs to its Representative List in 2014</a>.</p>
-              <p class="question-callout" data-t="pro.q">Who will sing the next verse?</p>
             </div>
 
             <figure class="opener-figure reveal-shutter">
@@ -246,125 +200,15 @@
         </div>
       </section>
 
-      <!-- ==================== CHAPTER 01: THE STAKES ==================== -->
-      <section class="stakes linen-surface section-space" id="stakes" aria-labelledby="stakes-title">
-        <div class="wrap">
-          <header class="section-header">
-            <p class="eyebrow" data-t="stk.eyebrow">Chapter 01 · The Stakes</p>
-            <h2 id="stakes-title" class="section-heading" data-t="stk.title">Reaching a new <em>generation</em></h2>
-            <p class="section-intro" data-t="stk.intro">For club members, these songs are part of home. For younger people, the first challenge is finding somewhere to hear and learn them.</p>
-          </header>
-
-          <div class="artisans-compare">
-            <!-- Profile 1: Major / Meritorious Artisan Le Tien Huy -->
-            <article class="artisan-dossier" aria-labelledby="huy-name">
-              <div class="dossier-media">
-                <figure class="reveal-shutter">
-                  <a href="assets/huy-portrait-dji.jpg" data-gallery-trigger data-caption="Major (Professional Serviceman) & Meritorious Artisan Lê Tiến Huy (born 1974, Đô Lương, Nghệ An) during his morning interview.">
-                    <img src="assets/huy-portrait-dji.jpg" width="1280" height="720" alt="Major and Meritorious Artisan Lê Tiến Huy in black puffer jacket" loading="lazy" decoding="async">
-                  </a>
-                  <figcaption data-t="huy.fig"><span class="fig-tag">FIG. 06</span> Major &amp; Meritorious Artisan Lê Tiến Huy</figcaption>
-                </figure>
-              </div>
-              <div class="dossier-body">
-                <p class="bio-kicker" data-t="huy.kicker">Military Career &amp; Folk Preservation · Born 1974, Đô Lương, Nghệ An</p>
-                <h3 id="huy-name" class="dossier-name">Lê Tiến Huy</h3>
-                <p class="dossier-role" data-t="huy.role">Major (Professional Serviceman) &amp; Meritorious Artisan</p>
-                <p data-t="huy.bio">Huy grew up hearing his mother and grandmother sing. He now teaches Ví and Giặm in villages, clubs and military units outside duty hours.</p>
-                <blockquote class="editorial-quote" data-t="huy.quote">
-                  <p>“Getting the younger generation to truly love and feel passionate about a hometown folk genre like Ví Giặm is extremely difficult.”</p>
-                  <footer> - Lê Tiến Huy, Meritorious Artisan</footer>
-                </blockquote>
-              </div>
-            </article>
-
-            <!-- Profile 2: Meritorious Artisan Tran Van Hong -->
-            <article class="artisan-dossier" aria-labelledby="hong-name">
-              <div class="dossier-media">
-                <figure class="reveal-shutter">
-                  <a href="assets/hong-portrait-mic.jpg" data-gallery-trigger data-caption="Meritorious Artisan Trần Văn Hồng leading the evening session in Vinh Phú Ward, guiding singers of all ages.">
-                    <img src="assets/hong-portrait-mic.jpg" width="1200" height="900" alt="Meritorious Artisan Trần Văn Hồng in white polo shirt holding a wireless microphone" loading="lazy" decoding="async">
-                  </a>
-                  <figcaption data-t="hong.fig"><span class="fig-tag">FIG. 07</span> Meritorious Artisan Trần Văn Hồng</figcaption>
-                </figure>
-              </div>
-              <div class="dossier-body">
-                <p class="bio-kicker" data-t="hong.kicker">Artisan, Composer &amp; Master Instructor · Nghệ Tĩnh</p>
-                <h3 id="hong-name" class="dossier-name">Trần Văn Hồng</h3>
-                <p class="dossier-role" data-t="hong.role">Meritorious Artisan - Composer &amp; Club Mentor</p>
-                <p data-t="hong.bio">In Vinh Phú, Hồng coaches club members and visiting students. He wrote the lyrics to <cite lang="vi">Bác về thăm quê hương</cite> and also teaches children at Thái Hòa Primary School.</p>
-                <blockquote class="editorial-quote" data-t="hong.quote">
-                  <p>“From the final ‘ơi’, do not hurry back - hold ‘lớn’ steady so the room can settle into the note.”</p>
-                  <footer> - Trần Văn Hồng, instructing the Vinh Phú chorus (<a href="#classroom">Step 03 recording</a>)</footer>
-                </blockquote>
-                <div class="dossier-bottom">
-                  <div class="dossier-secondary-grid">
-                    <figure class="reveal-shutter">
-                      <a href="assets/hong-coaching-table.jpg" data-gallery-trigger data-caption="Trần Văn Hồng leans in closely at the table to guide visiting university students through every line and beat of Ví Giặm.">
-                        <img src="assets/hong-coaching-table.jpg" width="1276" height="956" alt="Trần Văn Hồng in white shirt leaning over printed sheets with young learners" loading="lazy" decoding="async">
-                      </a>
-                      <figcaption data-t="hong.sub1">Coaching visiting college learners word by word at the front table.</figcaption>
-                    </figure>
-                    <figure class="reveal-shutter">
-                      <a href="assets/hong-podium-speech.jpg" data-gallery-trigger data-caption="Standing beside the hall backdrop, Trần Văn Hồng explains rhythm and breath before launching the chorus.">
-                        <img src="assets/hong-podium-speech.jpg" width="1280" height="720" alt="Trần Văn Hồng standing with microphone in front of seated residents" loading="lazy" decoding="async">
-                      </a>
-                      <figcaption data-t="hong.sub2">Introducing a verse’s emotional story before the first note.</figcaption>
-                    </figure>
-                  </div>
-                  <div class="source-crossref-card">
-                    <span class="crossref-label" data-t="hong.tvLabel">Broadcast profile</span>
-                    <a href="https://www.youtube.com/watch?v=bQf3z_eg-74" target="_blank" rel="noopener noreferrer" data-t="hong.tvLink">Nghệ An Television: Meritorious Artisan Trần Văn Hồng passing on Ví Giặm ↗</a>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Third Perspective: Former Learner (explicitly separated from artisan portraits!) -->
-          <div class="learner-spread">
-            <div class="learner-quote-panel">
-              <p class="eyebrow" data-t="lrn.eyebrow">A Younger Perspective · Written Field Account</p>
-              <blockquote class="editorial-quote editorial-quote--large" data-t="lrn.quote">
-                <p>“Young people today are more exposed to modern music, while opportunities to experience Ví Giặm remain limited. If it were introduced in more familiar and innovative ways, I believe more young people would grow to love it.”</p>
-                <footer> - Former Ví Giặm learner, now studying at the Ho Chi Minh City Conservatory of Music</footer>
-              </blockquote>
-            </div>
-            <div class="learner-visuals">
-              <figure class="reveal-shutter">
-                <a href="assets/club-youth-reading.jpg" data-gallery-trigger data-caption="Visiting student learners sit alongside Trần Văn Hồng and senior club members during the Vinh Phú rehearsal.">
-                  <img src="assets/club-youth-reading.jpg" width="1276" height="956" alt="Young students seated with Trần Văn Hồng at the wooden rehearsal table reading lyric sheets" loading="lazy" decoding="async">
-                </a>
-                <figcaption data-t="lrn.f8"><span class="fig-tag">FIG. 08</span> Visiting university learners read printed <span lang="vi">Ví Giặm</span> sheets alongside Artisan Trần Văn Hồng and club elders in Vinh Phú Ward.</figcaption>
-              </figure>
-              <figure class="reveal-shutter">
-                <a href="assets/club-table-mix.jpg" data-gallery-trigger data-caption="Two generations across the rehearsal room: club elders in scarlet and green share the hall as teachers lead from the front.">
-                  <img src="assets/club-table-mix.jpg" width="1400" height="788" alt="Club elders in bright traditional attire holding lyric sheets facing front" loading="lazy" decoding="async">
-                </a>
-                <figcaption data-t="lrn.f9"><span class="fig-tag">FIG. 09</span> Two generations share a rare evening session - yet most benches remain filled by elders.</figcaption>
-              </figure>
-              <figure class="reveal-shutter">
-                <a href="assets/reporting-team-coffee.jpg" data-gallery-trigger data-caption="Student reporters standing beside Major Lê Tiến Huy during daytime field documentation in Nghệ An.">
-                  <img src="assets/reporting-team-coffee.jpg" width="1280" height="720" alt="Student reporting team smiling beside Major Lê Tiến Huy outdoors after interviews" loading="lazy" decoding="async">
-                </a>
-                <figcaption data-t="lrn.f10"><span class="fig-tag">FIG. 10</span> Student reporters with Major Lê Tiến Huy after morning field recording.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== PINNED HORIZONTAL FILMSTRIP: INSIDE THE HALL ==================== -->
       <section class="filmstrip-section mist-surface" id="hall-gallery" aria-labelledby="hall-gallery-title">
-        <div class="ambient-orbit" aria-hidden="true"></div>
         <div class="filmstrip-sticky">
           <div class="wrap filmstrip-header">
             <div>
-              <p class="eyebrow eyebrow-teal" data-t="film.eyebrow">Documentary Filmstrip · Vinh Phú Ward</p>
+              <p class="eyebrow eyebrow-teal" data-t="film.eyebrow">Photo essay · Vinh Phú</p>
               <h2 id="hall-gallery-title" class="section-heading" data-t="film.title">Inside the rehearsal <em>hall</em></h2>
             </div>
             <div class="filmstrip-controls">
-              <p class="filmstrip-caption-intro" data-t="film.intro">Scroll through twelve documentary moments from the gathering, from podium hand-outs to table-side coaching and collective chorus.</p>
+              <p class="filmstrip-caption-intro" data-t="film.intro">Browse 12 frames from the rehearsal. Select any photo for a closer look.</p>
               <div class="strip-nav" role="group" aria-label="Filmstrip navigation controls">
                 <button type="button" class="strip-btn" data-strip-prev aria-label="Previous plate">←</button>
                 <span class="strip-counter" data-strip-counter>01 / 12</span>
@@ -373,7 +217,7 @@
             </div>
           </div>
 
-          <div class="filmstrip-viewport">
+          <div class="filmstrip-viewport" data-lenis-prevent-horizontal tabindex="0" aria-labelledby="hall-gallery-title">
             <div class="filmstrip-track" data-filmstrip>
               <figure class="film-plate">
                 <a href="assets/club-hall-panorama.jpg" data-gallery-trigger data-caption="Plate 01 - The Vinh Phú club room seen from the rear tables, packed shoulder-to-shoulder as every participant holds printed lyrics.">
@@ -463,11 +307,10 @@
         </div>
       </section>
 
-      <!-- ==================== CHAPTER 02: INSIDE THE CLASSROOM ==================== -->
       <section class="classroom paper-surface section-space" id="classroom" aria-labelledby="classroom-title">
         <div class="wrap">
           <header class="section-header">
-            <p class="eyebrow">Chapter 02 · Inside the Classroom</p>
+            <p class="eyebrow">Inside the classroom</p>
             <h2 id="classroom-title" class="section-heading">Three steps to <em>a melody</em></h2>
             <p class="section-intro">At Vinh Phú, learners start with the story behind a verse, then practise its sounds and sing it together.</p>
           </header>
@@ -541,6 +384,7 @@
                         khắc ghi trong <button type="button" class="syllable-pill" data-note="luyen">ơ lòng</button>.”
                       </p>
                       <canvas id="pitch-contour" width="540" height="76" aria-hidden="true"></canvas>
+                      <span class="inspector-legend" data-t="cls.contour">Illustration of vocal movement</span>
                       <p class="inspector-note" data-inflection-output><strong>Nhấn nhá (Syllable emphasis):</strong> Spoken Nghệ Tĩnh inflection anchors the opening words clearly on breath before gliding upward - if the dialect consonant softens, the phrase loses its folk character.</p>
                     </div>
                   </div>
@@ -599,11 +443,10 @@
         </div>
       </section>
 
-      <!-- ==================== INTERACTIVE PRACTICE STUDIO: SING WITH THE ROOM ==================== -->
       <section class="practice peach-surface section-space" id="practice" aria-labelledby="practice-title">
         <div class="wrap">
           <header class="section-header">
-            <p class="eyebrow">Interactive Studio · Reader Participation</p>
+            <p class="eyebrow">Practice room</p>
             <h2 id="practice-title" class="section-heading">Sing with <em>the room</em></h2>
             <p class="section-intro">Listen to the lead phrase, sing with the chorus and record up to 30 seconds of your own voice.</p>
           </header>
@@ -633,13 +476,13 @@
                 <div class="track-top">
                   <div>
                     <strong>Group chorus - Enter alongside the Vinh Phú club</strong>
-                    <span>Unison rehearsal recording · 0:18</span>
+                    <span>Vinh Phú rehearsal · 0:18</span>
                   </div>
                 </div>
                 <audio controls preload="metadata" src="assets/together.mp3" aria-label="Eighteen seconds of group singing for sing-along practice"><a href="assets/together.mp3">Open chorus audio</a></audio>
                 <div class="visualizer-wrap">
                   <canvas id="chorus-visualizer" width="560" height="72" aria-hidden="true"></canvas>
-                  <span class="viz-hint">Live harmonic contour reacts as the chorus plays</span>
+                  <span class="viz-hint">Waveform of the rehearsal recording</span>
                 </div>
               </div>
             </div>
@@ -649,8 +492,8 @@
                 <span class="station-idx">Station 02</span>
                 <h3>Record your own vocal response</h3>
               </div>
-              <p id="record-note" class="station-lead">Press record, launch the chorus beside it (headphones recommended to keep your take clean), and try catching the sustained <span lang="vi">“ơ”</span> transition. Record up to 30 seconds.</p>
-              <p class="privacy-note">Your recording stays strictly local in this browser tab until you click Save audio.</p>
+              <p id="record-note" class="station-lead">Put on headphones, play the chorus and record up to 30 seconds. Try holding the <span lang="vi">“ơ”</span> with the singers.</p>
+              <p class="privacy-note">The recording stays in this tab. Save audio to keep a copy.</p>
 
               <div class="recorder-stage">
                 <canvas id="mic-oscilloscope" width="520" height="86" aria-hidden="true"></canvas>
@@ -678,43 +521,89 @@
             </div>
           </div>
 
-          <div class="studio-photo-banner" aria-label="Practice session atmosphere in Vinh Phú Ward">
-            <figure class="reveal-shutter">
-              <a href="assets/hong-leading-front.jpg" data-gallery-trigger data-caption="Trần Văn Hồng counting tempo in front of the entire seated Vinh Phú rehearsal room.">
-                <img src="assets/hong-leading-front.jpg" width="1400" height="788" alt="Trần Văn Hồng conducting club singers in front rows" loading="lazy" decoding="async">
-              </a>
-              <figcaption>Opening the full room chorus with steady hand beats.</figcaption>
-            </figure>
-            <figure class="reveal-shutter">
-              <a href="assets/club-elders-smile.jpg" data-gallery-trigger data-caption="Club members share smiles and follow melodic turns line by line across wooden benches.">
-                <img src="assets/club-elders-smile.jpg" width="1280" height="720" alt="Elders smiling and singing around wooden rehearsal tables" loading="lazy" decoding="async">
-              </a>
-              <figcaption>Unison singing turns neighborhood evenings into warm celebration.</figcaption>
-            </figure>
-            <figure class="reveal-shutter">
-              <a href="assets/hong-podium-speech.jpg" data-gallery-trigger data-caption="Before a phrase begins, Trần Văn Hồng sets the emotional setting for the singers.">
-                <img src="assets/hong-podium-speech.jpg" width="1280" height="720" alt="Artisan Trần Văn Hồng introducing song background at Vinh Phú podium" loading="lazy" decoding="async">
-              </a>
-              <figcaption>Story cue at the podium right before the chorus enters.</figcaption>
-            </figure>
+        </div>
+      </section>
+
+      <section class="sing-along linen-surface section-space" id="sing-along" aria-labelledby="sing-along-title">
+        <div class="wrap">
+          <header class="section-header sing-along-header">
+            <p class="eyebrow">Sing with the lyrics</p>
+            <h2 id="sing-along-title" class="section-heading">Bác về thăm quê hương</h2>
+            <p class="section-intro">Lyrics by Meritorious Artisan <strong>Trần Văn Hồng</strong>. Follow the words with the original singers, switch to the karaoke track or repeat a line to practise.</p>
+          </header>
+
+          <div class="spotify-stage">
+            <iframe id="song-iframe" src="Bac-ve-tham-que-huong-v4/index.html" title="Bác về thăm quê hương - Synchronized Lyrics &amp; Karaoke Player" loading="lazy" allow="fullscreen"></iframe>
           </div>
         </div>
       </section>
 
-      <!-- ==================== CHAPTER 03: BEHIND THE CURTAIN ==================== -->
+      <section class="stakes linen-surface section-space" id="stakes" aria-labelledby="stakes-title">
+        <div class="wrap">
+          <header class="section-header">
+            <p class="eyebrow" data-t="stk.eyebrow">The people who teach</p>
+            <h2 id="stakes-title" class="section-heading" data-t="stk.title">Who keeps the songs <em>going?</em></h2>
+            <p class="section-intro" data-t="stk.intro">Meet the artisans who make room for new singers at rehearsals, in schools and in military units.</p>
+          </header>
+
+          <div class="artisans-compare">
+            <!-- Profile 1: Major / Meritorious Artisan Le Tien Huy -->
+            <article class="artisan-dossier" aria-labelledby="huy-name">
+              <div class="dossier-media">
+                <figure class="reveal-shutter">
+                  <a href="assets/huy-portrait-dji.jpg" data-gallery-trigger data-caption="Major (Professional Serviceman) & Meritorious Artisan Lê Tiến Huy (born 1974, Đô Lương, Nghệ An) during his morning interview.">
+                    <img src="assets/huy-portrait-dji.jpg" width="1280" height="720" alt="Major and Meritorious Artisan Lê Tiến Huy in black puffer jacket" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption data-t="huy.fig"><span class="fig-tag">FIG. 06</span> Major &amp; Meritorious Artisan Lê Tiến Huy</figcaption>
+                </figure>
+              </div>
+              <div class="dossier-body">
+                <p class="bio-kicker" data-t="huy.kicker">Military Career &amp; Folk Preservation · Born 1974, Đô Lương, Nghệ An</p>
+                <h3 id="huy-name" class="dossier-name">Lê Tiến Huy</h3>
+                <p class="dossier-role" data-t="huy.role">Major (Professional Serviceman) &amp; Meritorious Artisan</p>
+                <p data-t="huy.bio">Huy grew up hearing his mother and grandmother sing. He now teaches Ví and Giặm in villages, clubs and military units outside duty hours.</p>
+                <blockquote class="editorial-quote" data-t="huy.quote">
+                  <p>“Getting the younger generation to truly love and feel passionate about a hometown folk genre like Ví Giặm is extremely difficult.”</p>
+                  <footer> - Lê Tiến Huy, Meritorious Artisan</footer>
+                </blockquote>
+              </div>
+            </article>
+
+            <!-- Profile 2: Meritorious Artisan Tran Van Hong -->
+            <article class="artisan-dossier" aria-labelledby="hong-name">
+              <div class="dossier-media">
+                <figure class="reveal-shutter">
+                  <a href="assets/hong-portrait-mic.jpg" data-gallery-trigger data-caption="Meritorious Artisan Trần Văn Hồng leading the evening session in Vinh Phú Ward, guiding singers of all ages.">
+                    <img src="assets/hong-portrait-mic.jpg" width="1200" height="900" alt="Meritorious Artisan Trần Văn Hồng in white polo shirt holding a wireless microphone" loading="lazy" decoding="async">
+                  </a>
+                  <figcaption data-t="hong.fig"><span class="fig-tag">FIG. 07</span> Meritorious Artisan Trần Văn Hồng</figcaption>
+                </figure>
+              </div>
+              <div class="dossier-body">
+                <p class="bio-kicker" data-t="hong.kicker">Artisan, Composer &amp; Master Instructor · Nghệ Tĩnh</p>
+                <h3 id="hong-name" class="dossier-name">Trần Văn Hồng</h3>
+                <p class="dossier-role" data-t="hong.role">Meritorious Artisan - Composer &amp; Club Mentor</p>
+                <p data-t="hong.bio">In Vinh Phú, Hồng coaches club members and visiting students. He wrote the lyrics to <cite lang="vi">Bác về thăm quê hương</cite> and also teaches children at Thái Hòa Primary School.</p>
+                <blockquote class="editorial-quote" data-t="hong.quote">
+                  <p>“From the final ‘ơi’, do not hurry back - hold ‘lớn’ steady so the room can settle into the note.”</p>
+                  <footer> - Trần Văn Hồng, instructing the Vinh Phú chorus (<a href="#classroom">Step 03 recording</a>)</footer>
+                </blockquote>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
       <section class="sacrifices mint-surface section-space" id="sacrifices" aria-labelledby="sacrifices-title">
         <div class="wrap">
           <div class="sacrifices-layout">
             <div class="sacrifices-copy">
-              <p class="eyebrow">Chapter 03 · Behind the Curtain</p>
-              <h2 id="sacrifices-title" class="section-heading">Unseen <em>sacrifices</em></h2>
+              <p class="eyebrow">Rehearsals and resources</p>
+              <h2 id="sacrifices-title" class="section-heading">What it takes to <em>keep singing</em></h2>
               <p>Before a club can perform, someone has to arrange rehearsals, prepare lyric sheets and pay for travel.</p>
               <p>Huy teaches outside military duty hours. He says his monthly artisan allowance can run out on petrol alone.</p>
 
-              <blockquote class="editorial-quote">
-                <p>“Our time is limited because of our regular duties, and funding for travel and club activities is another major hurdle. We largely have to rely on our own resources.”</p>
-                <footer> - Lê Tiến Huy, Meritorious Artisan</footer>
-              </blockquote>
 
               <div class="stipend-callout">
                 <span class="callout-label">On the ground · Monthly Reality</span>
@@ -732,36 +621,15 @@
                 <figcaption data-t="sac.photo">Preparing lyric sheets at the Vinh Phú rehearsal.</figcaption>
               </figure>
 
-              <div class="sacrifices-strip">
-                <figure class="reveal-shutter">
-                  <a href="assets/huy-interview-table.jpg" data-gallery-trigger data-caption="Student interviewers speak with Lê Tiến Huy over glasses of tea about balancing military duty and community club instruction.">
-                    <img src="assets/huy-interview-table.jpg" width="1280" height="720" alt="Reporter interviewing Major Lê Tiến Huy indoors at a wooden table" loading="lazy" decoding="async">
-                  </a>
-                  <figcaption><span class="fig-tag">FIG. 11</span> Off-duty hours devoted to club organizing.</figcaption>
-                </figure>
-                <figure class="reveal-shutter">
-                  <a href="assets/youth-team-portrait.jpg" data-gallery-trigger data-caption="After evening rehearsal, student visitors stand beside club hosts in the hall before locking up.">
-                    <img src="assets/youth-team-portrait.jpg" width="1100" height="2382" alt="Young students standing in Vinh Phú hall after rehearsal" loading="lazy" decoding="async">
-                  </a>
-                  <figcaption><span class="fig-tag">FIG. 12</span> Visiting learners helping wrap up the evening session.</figcaption>
-                </figure>
-                <figure class="reveal-shutter">
-                  <a href="assets/huy-rehearsal-listen.jpg" data-gallery-trigger data-caption="Thiếu tá QNCN Lê Tiến Huy listening attentively during rehearsal practice to help young learners refine dialect intonation.">
-                    <img src="assets/huy-rehearsal-listen.jpg" width="1280" height="720" alt="Major Lê Tiến Huy smiling attentively during a club rehearsal" loading="lazy" decoding="async">
-                  </a>
-                  <figcaption><span class="fig-tag">FIG. 13</span> Close ear for local inflection during club practice.</figcaption>
-                </figure>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== CHAPTER 04: NEXT VERSE & THÁI HÒA SCHOOL ==================== -->
       <section class="next-verse paper-surface section-space" id="next-verse" aria-labelledby="next-title">
         <div class="wrap">
           <header class="section-header">
-            <p class="eyebrow">Chapter 04 · The Next Verse</p>
+            <p class="eyebrow">Teaching the next generation</p>
             <h2 id="next-title" class="section-heading">Who will sing <em>the next verse?</em></h2>
             <p class="section-intro">At Thái Hòa Primary School, Ví and Giặm reach pupils who might never visit the Vinh Phú club.</p>
           </header>
@@ -846,28 +714,12 @@
         </div>
       </section>
 
-      <!-- ==================== FULL SONG SING-ALONG PLAYER (BÁC VỀ THĂM QUÊ HƯƠNG) ==================== -->
-      <section class="sing-along linen-surface section-space" id="sing-along" aria-labelledby="sing-along-title">
-        <div class="wrap">
-          <header class="section-header sing-along-header">
-            <p class="eyebrow">Full Song Edition · Sing Along</p>
-            <h2 id="sing-along-title" class="section-heading">Bác về thăm quê hương</h2>
-            <p class="section-intro">Lyrics by Meritorious Artisan <strong>Trần Văn Hồng</strong>. Follow the words with the original singers, switch to the karaoke track or repeat a line to practise.</p>
-          </header>
-
-          <div class="spotify-stage">
-            <iframe id="song-iframe" src="Bac-ve-tham-que-huong-v4/index.html" title="Bác về thăm quê hương - Synchronized Lyrics &amp; Karaoke Player" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== READER POLL FINALE ==================== -->
       <section class="reader poll-surface section-space" id="poll" aria-labelledby="poll-title">
         <div class="wrap poll-grid">
           <div class="poll-intro">
             <p class="eyebrow">Reader Response</p>
             <h2 id="poll-title" class="section-heading">Where should the <em>next verse</em> begin?</h2>
-            <p>After hearing the recordings from Vinh Phú Ward and seeing how artisans adapt methods for classrooms, where do you think heritage outreach can reach the most young voices?</p>
+            <p>Choose where you would start to help more young people hear and learn Ví and Giặm.</p>
           </div>
           <div class="poll-panel">
             <form data-poll hidden>
@@ -878,31 +730,15 @@
                 <label class="poll-choice"><input type="radio" name="choice" value="online"><span>Modern storytelling through accessible recordings &amp; short films</span></label>
               </fieldset>
               <div class="poll-actions">
-                <button type="submit" class="poll-submit">Cast vote</button>
+                <button type="submit" class="poll-submit">Save your choice</button>
                 <span class="poll-note">Saved locally in your browser.</span>
               </div>
               <p class="poll-status" role="status"></p>
             </form>
-            <div class="poll-results" data-poll-results hidden aria-live="polite">
-              <div class="result-row" data-result="schools">
-                <div class="result-label"><span>Schools &amp; youth programs</span><strong data-pct>0%</strong></div>
-                <div class="result-bar-track"><span class="result-bar"></span></div>
-              </div>
-              <div class="result-row" data-result="community">
-                <div class="result-label"><span>Community rehearsals</span><strong data-pct>0%</strong></div>
-                <div class="result-bar-track"><span class="result-bar"></span></div>
-              </div>
-              <div class="result-row" data-result="online">
-                <div class="result-label"><span>Recordings &amp; short films</span><strong data-pct>0%</strong></div>
-                <div class="result-bar-track"><span class="result-bar"></span></div>
-              </div>
-              <p class="poll-hint">Click Cast vote again with a new selection anytime to update.</p>
-            </div>
-            <noscript><p>Enable JavaScript to vote in the reader poll.</p></noscript>
+            <noscript><p>Enable JavaScript to save a choice.</p></noscript>
           </div>
         </div>
         <div class="wrap story-end">
-          <a href="#top" data-reprise><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3.5l2-5 3 10 3-14 3 17 2-8H22"/></svg> Hear the opening again</a>
           <a href="field-notes.html">Read full interview transcripts &amp; film outline →</a>
           <a href="#top">↑ Back to top</a>
         </div>

@@ -1,6 +1,5 @@
 (() => {
   const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-  const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false;
 
   const localizedMessages = new Map();
   function setLocalText(el, en, vi) {
@@ -113,245 +112,83 @@
   }
   setupChapterLinks();
 
-  /* -------------------- Continuous Organic Float + Pointer Multi-Plane Depth -------------------- */
-  function initHeroFloatAndDepth() {
-    const cards = [...document.querySelectorAll('.hero-card[data-depth]')];
-    if (!cards.length) return;
+  /* The 20-second accompaniment starts once, when browser policy allows it. */
+  function setupOpeningAmbience() {
+    const audio = document.getElementById('opening-ambience');
+    const stop = document.querySelector('[data-ambience-stop]');
+    if (!audio || !stop || (location.hash && location.hash !== '#top')) return;
+    const muteKey = 'echoes-opening-muted';
+    let muted = false;
+    try { muted = sessionStorage.getItem(muteKey) === 'yes'; } catch {}
+    let started = false;
 
-    let nx = 0;
-    let ny = 0;
-
-    if (finePointer && !prefersReduced) {
-      window.addEventListener('pointermove', e => {
-        document.documentElement.style.setProperty('--pointer-x', `${e.clientX}px`);
-        document.documentElement.style.setProperty('--pointer-y', `${e.clientY}px`);
-        nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-        ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      }, { passive: true });
+    function begin() {
+      if (muted || started || document.hidden) return;
+      if ([...document.querySelectorAll('audio, video')].some(media => media !== audio && !media.paused)) return;
+      audio.play().catch(() => {
+        // A direct entry link below can unlock playback on browsers requiring a gesture.
+      });
     }
 
-    if (prefersReduced) return;
-
-    let start = performance.now();
-    function tick(now) {
-      const t = (now - start) * 0.0011;
-      for (let i = 0; i < cards.length; i++) {
-        const card = cards[i];
-        const d = parseFloat(card.dataset.depth || '0.6');
-        const floatY = Math.sin(t + i * 1.45) * 7.5;
-        const floatX = Math.cos(t * 0.72 + i * 0.9) * 4.5;
-        const tx = (-nx * 14 * d + floatX).toFixed(2);
-        const ty = (-ny * 10 * d + floatY).toFixed(2);
-        card.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
-      }
-      if (!document.hidden) requestAnimationFrame(tick);
-      else setTimeout(() => requestAnimationFrame(tick), 300);
-    }
-    requestAnimationFrame(tick);
-  }
-  initHeroFloatAndDepth();
-
-  /* -------------------- Bright Lam River Silk Ribbons & Sunlit Motes -------------------- */
-  let audioEnergyBoost = 0;
-  function initLamCanvas() {
-    const canvas = document.getElementById('lam-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const particles = Array.from({ length: 44 }, (_, i) => ({
-      x: (i * 0.097 + Math.random()) % 1,
-      y: 0.1 + Math.random() * 0.78,
-      r: 1.4 + Math.random() * 2.4,
-      speed: 0.000045 + Math.random() * 0.00008,
-      alpha: 0.25 + Math.random() * 0.35,
-      tint: i % 2 === 0 ? '217, 130, 24' : '21, 122, 120'
-    }));
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      w = Math.max(300, Math.floor(rect.width));
-      h = Math.max(300, Math.floor(rect.height));
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    let phase = 0;
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      const boost = 1 + audioEnergyBoost * 1.9;
-
-      const lines = [
-        { yBase: 0.74, amp: 24 * boost, freq: 0.0036, speed: 0.012, color: 'rgba(217, 130, 24, 0.26)', width: 1.8 },
-        { yBase: 0.78, amp: 18 * boost, freq: 0.0049, speed: -0.015, color: 'rgba(184, 35, 40, 0.19)', width: 1.5 },
-        { yBase: 0.82, amp: 28 * boost, freq: 0.0028, speed: 0.009, color: 'rgba(21, 122, 120, 0.22)', width: 1.4 }
-      ];
-      for (const l of lines) {
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 16) {
-          const y = h * l.yBase + Math.sin(x * l.freq + phase * (l.speed * 60)) * l.amp
-            + Math.cos(x * l.freq * 0.52 - phase * 0.4) * (l.amp * 0.45);
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = l.color;
-        ctx.lineWidth = l.width;
-        ctx.stroke();
-      }
-
-      for (const p of particles) {
-        const px = p.x * w;
-        const py = p.y * h + Math.sin(phase * 0.9 + p.x * 12) * 9;
-        ctx.beginPath();
-        ctx.arc(px, py, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.tint}, ${p.alpha})`;
-        ctx.fill();
-        if (!prefersReduced) {
-          p.x = (p.x + p.speed * boost) % 1;
-        }
-      }
-
-      if (!prefersReduced && !document.hidden) {
-        phase += 0.016;
-        requestAnimationFrame(draw);
-      }
-    }
-    draw();
-  }
-  initLamCanvas();
-
-  /* -------------------- Hero & Studio Audio Players + Bright Spectrum -------------------- */
-  function setupHeroPlayer() {
-    const panel = document.querySelector('[data-player]');
-    if (!panel) return;
-    const audio = panel.querySelector('audio');
-    const button = panel.querySelector('.play-btn');
-    const scrubber = panel.querySelector('.scrubber');
-    const duration = panel.querySelector('.duration');
-    const status = panel.querySelector('.player-status');
-    const specCanvas = panel.querySelector('.wave-spectrum');
-    const sCtx = specCanvas?.getContext('2d');
-
-    const bars = 46;
-    const baseHeights = Array.from({ length: bars }, (_, i) =>
-      0.24 + 0.52 * Math.abs(Math.sin(i * 0.37 + 0.6)) * (0.65 + 0.35 * Math.cos(i * 0.19))
-    );
-
-    function drawSpectrum(playing, progressRatio) {
-      if (!sCtx || !specCanvas) return;
-      const cw = specCanvas.width;
-      const ch = specCanvas.height;
-      sCtx.clearRect(0, 0, cw, ch);
-      const step = cw / bars;
-      const t = performance.now() * 0.004;
-      for (let i = 0; i < bars; i++) {
-        const mod = playing ? (0.55 + 0.45 * Math.sin(t * 2.2 + i * 0.65)) : 1;
-        const val = Math.min(1, baseHeights[i] * mod);
-        const bh = Math.max(4, val * (ch - 8));
-        const x = i * step + 2;
-        const y = (ch - bh) * 0.5;
-        const played = (i / bars) <= progressRatio;
-        sCtx.fillStyle = played ? '#b82328' : 'rgba(217, 130, 24, 0.34)';
-        sCtx.fillRect(x, y, Math.max(3, step - 4), bh);
-      }
-    }
-
-    let rafId = 0;
-    function tick() {
-      const playing = !audio.paused && !audio.ended;
-      const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 20;
-      const ratio = Math.min(1, audio.currentTime / total);
-      audioEnergyBoost = playing ? 0.9 : Math.max(0, audioEnergyBoost * 0.9);
-      drawSpectrum(playing, ratio);
-      if (playing) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        rafId = 0;
-      }
-    }
-
-    function syncTime() {
-      const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 20;
-      scrubber.disabled = false;
-      scrubber.max = String(total);
-      scrubber.value = String(audio.currentTime);
-      duration.textContent = `${clock(audio.currentTime)} / ${clock(total)}`;
-      drawSpectrum(!audio.paused && !audio.ended, audio.currentTime / total);
-    }
-
-    function syncPlayState() {
-      const playing = !audio.paused && !audio.ended;
-      button.setAttribute('aria-pressed', String(playing));
-      button.setAttribute('aria-label', window.getEchoesLang?.() === 'vi' ? (playing ? 'Tạm dừng bản thu Ví Giặm mở đầu' : 'Phát bản thu Ví Giặm mở đầu') : (playing ? 'Pause opening Ví Giặm recording' : 'Play opening Ví Giặm recording'));
-      if (playing && !rafId) rafId = requestAnimationFrame(tick);
-      if (!playing) drawSpectrum(false, audio.currentTime / (audio.duration || 20));
-    }
-
-    button.addEventListener('click', () => {
-      if (audio.paused) {
-        audio.play().catch(() => {
-          status.hidden = false;
-          setLocalText(status, 'Browser prevented audio start - click play again or check audio output.', 'Trình duyệt chưa cho phát âm thanh - hãy bấm phát lại hoặc kiểm tra đầu ra âm thanh.');
-        });
-      } else {
-        audio.pause();
-      }
+    audio.addEventListener('playing', () => {
+      started = true;
+      stop.hidden = false;
+      document.querySelector('.hero')?.classList.add('ambience-playing');
     });
-    scrubber.addEventListener('input', () => {
-      if (audio.readyState > 0) audio.currentTime = Number(scrubber.value);
-      syncTime();
+    const hideStop = () => {
+      if (document.activeElement === stop) {
+        document.querySelector('.chapter-menu summary')?.focus({ preventScroll: true });
+      }
+      stop.hidden = true;
+      document.querySelector('.hero')?.classList.remove('ambience-playing');
+    };
+    audio.addEventListener('pause', hideStop);
+    audio.addEventListener('ended', hideStop);
+    stop.addEventListener('click', () => {
+      muted = true;
+      try { sessionStorage.setItem(muteKey, 'yes'); } catch {}
+      audio.pause();
     });
-    audio.addEventListener('loadedmetadata', syncTime);
-    audio.addEventListener('timeupdate', syncTime);
-    audio.addEventListener('play', syncPlayState);
-    audio.addEventListener('pause', syncPlayState);
-    audio.addEventListener('ended', syncPlayState);
-    document.addEventListener('echoes:lang', syncPlayState);
-    drawSpectrum(false, 0);
-
-    // Browsers may block audible autoplay. The same play button remains available.
-    if (!document.hidden && window.scrollY < 80 && (!location.hash || location.hash === '#top')) {
-      audio.play().catch(() => {});
-    }
+    document.querySelectorAll('[data-enter-story]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) begin();
+      });
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !audio.paused) audio.pause();
+    });
+    if (window.scrollY < 80) begin();
   }
-  setupHeroPlayer();
+  setupOpeningAmbience();
 
-  /* -------------------- Studio Chorus Visualizer (Daylight Colors) -------------------- */
   function setupChorusVisualizer() {
     const canvas = document.getElementById('chorus-visualizer');
     const track = document.querySelector('[data-studio-audio="chorus"] audio');
-    if (!canvas || !track) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const ctx = canvas?.getContext('2d');
+    if (!ctx || !track) return;
 
-    const cols = 38;
-    function render(active) {
-      const cw = canvas.width;
-      const ch = canvas.height;
-      ctx.clearRect(0, 0, cw, ch);
-      const t = performance.now() * 0.005;
-      const barW = (cw - 24) / cols;
-      for (let i = 0; i < cols; i++) {
-        const amp = active
-          ? (0.25 + 0.72 * Math.abs(Math.sin(t + i * 0.42) * Math.cos(t * 0.6 - i * 0.2)))
-          : (0.14 + 0.14 * Math.abs(Math.sin(i * 0.5)));
-        const h = Math.max(5, amp * (ch - 14));
-        const x = 12 + i * barW;
-        const y = ch - h - 6;
-        ctx.fillStyle = active ? '#b82328' : 'rgba(21, 122, 120, 0.34)';
-        ctx.fillRect(x, y, Math.max(4, barW - 4), h);
-      }
-      if (!track.paused && !track.ended) requestAnimationFrame(() => render(true));
+    // RMS of the supplied together.mp3 in 48 consecutive windows, normalized for display.
+    const rms = [
+      0.72, 0.9, 0.89, 0.89, 0.87, 0.68, 0.98, 0.86, 0.88, 0.91, 0.82, 0.74,
+      0.78, 0.79, 0.87, 0.91, 0.8, 0.6, 0.99, 0.76, 0.73, 0.66, 0.79, 0.77,
+      0.74, 0.84, 0.7, 0.52, 0.96, 0.87, 0.85, 0.91, 0.78, 0.74, 0.76, 0.82,
+      0.93, 0.87, 0.9, 1.0, 0.82, 0.79, 0.65, 0.59, 0.97, 0.82, 0.87, 0.84
+    ];
+    function render() {
+      const { width, height } = canvas;
+      const progress = track.duration > 0 ? track.currentTime / track.duration : 0;
+      const step = (width - 20) / rms.length;
+      ctx.clearRect(0, 0, width, height);
+      rms.forEach((level, index) => {
+        const barHeight = Math.max(4, level * (height - 18));
+        ctx.fillStyle = index / rms.length < progress ? '#a0372d' : '#456e56';
+        ctx.fillRect(10 + index * step, (height - barHeight) / 2, step - 2, barHeight);
+      });
     }
-
-    track.addEventListener('play', () => render(true));
-    track.addEventListener('pause', () => render(false));
-    track.addEventListener('ended', () => render(false));
-    render(false);
+    for (const event of ['loadedmetadata', 'timeupdate', 'seeked', 'ended']) {
+      track.addEventListener(event, render);
+    }
+    render();
   }
   setupChorusVisualizer();
 
@@ -367,6 +204,7 @@
         const match = t.dataset.stepTarget === stepId;
         t.classList.toggle('is-active', match);
         t.setAttribute('aria-selected', String(match));
+        t.tabIndex = match ? 0 : -1;
       });
       panels.forEach(p => {
         const match = p.dataset.stepPanel === stepId;
@@ -376,8 +214,20 @@
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     }
 
-    tabs.forEach(tab => {
+    tabs.forEach((tab, index) => {
+      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
       tab.addEventListener('click', () => activate(tab.dataset.stepTarget));
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        activate(tabs[next].dataset.stepTarget);
+        tabs[next].focus();
+      });
     });
   }
   setupLessonConsole();
@@ -575,6 +425,7 @@
     }
 
     btn.addEventListener('click', async () => {
+      document.getElementById('opening-ambience')?.pause();
       if (recorder && recorder.state === 'recording') {
         stopRecording();
         return;
@@ -648,47 +499,33 @@
   }
   setupRecorder();
 
-  /* -------------------- Persistent Reader Poll with Breakdown -------------------- */
   function setupPoll() {
     const form = document.querySelector('[data-poll]');
-    const resultsBox = document.querySelector('[data-poll-results]');
-    const status = form?.querySelector('.poll-status');
-    if (!form || !resultsBox) return;
+    if (!form) return;
+    const status = form.querySelector('.poll-status');
+    const storeKey = 'echoes_nghe_an_poll_v2';
+    const options = [...form.querySelectorAll('input[name="choice"]')];
+    const showSaved = () => setLocalText(status, 'Your choice is saved on this device.', 'Lựa chọn của bạn đã được lưu trên thiết bị này.');
 
     form.hidden = false;
-    const STORE_KEY = 'echoes_nghe_an_poll_v2';
-    const baseTallies = { schools: 48, community: 31, online: 21 };
-
-    function render(selectedChoice, isUpdate) {
-      const counts = { ...baseTallies };
-      if (selectedChoice && Object.hasOwn(counts, selectedChoice)) counts[selectedChoice] += 1;
-      const total = counts.schools + counts.community + counts.online;
-
-      for (const row of resultsBox.querySelectorAll('.result-row')) {
-        const key = row.dataset.result;
-        const pct = Math.round((counts[key] / total) * 100);
-        row.querySelector('[data-pct]').textContent = `${pct}%`;
-        row.querySelector('.result-bar').style.width = `${pct}%`;
+    try {
+      const saved = options.find(input => input.value === localStorage.getItem(storeKey));
+      if (saved) {
+        saved.checked = true;
+        showSaved();
       }
-      resultsBox.hidden = false;
-      if (isUpdate && status) {
-        setLocalText(status, 'Vote saved locally in this browser.', 'Đã lưu lựa chọn trên trình duyệt.');
-      }
-    }
+    } catch {}
 
-    const saved = localStorage.getItem(STORE_KEY);
-    if (saved) {
-      const input = form.querySelector(`input[value="${saved}"]`);
-      if (input) input.checked = true;
-      render(saved, false);
-    }
-
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const checked = form.querySelector('input[name="choice"]:checked');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const checked = options.find(input => input.checked);
       if (!checked) return;
-      localStorage.setItem(STORE_KEY, checked.value);
-      render(checked.value, true);
+      try {
+        localStorage.setItem(storeKey, checked.value);
+        showSaved();
+      } catch {
+        setLocalText(status, 'Storage is unavailable in this browser.', 'Trình duyệt hiện không cho lưu lựa chọn.');
+      }
     });
   }
   setupPoll();
@@ -747,8 +584,6 @@
   function initMotion() {
     const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
     const hasLenis = typeof window.Lenis !== 'undefined';
-    const stripSection = document.getElementById('hall-gallery');
-    const stripTrack = document.querySelector('[data-filmstrip]');
     const stripViewport = document.querySelector('.filmstrip-viewport');
     const stripCounter = document.querySelector('[data-strip-counter]');
     const stripPrev = document.querySelector('[data-strip-prev]');
@@ -771,18 +606,7 @@
       gsap.registerPlugin(ScrollTrigger);
     }
 
-    document.querySelector('[data-reprise]')?.addEventListener('click', e => {
-      e.preventDefault();
-      if (lenis) lenis.scrollTo(0, { duration: 1.2 });
-      else window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
-      const player = document.querySelector('[data-player]');
-      const audio = player?.querySelector('audio');
-      if (audio && audio.readyState > 0) audio.currentTime = 0;
-      player?.querySelector('.play-btn')?.focus({ preventScroll: true });
-    });
-
     document.querySelectorAll('a[href^="#"]').forEach(link => {
-      if (link.hasAttribute('data-reprise')) return;
       link.addEventListener('click', e => {
         const href = link.getAttribute('href');
         if (!href || href === '#') return;
@@ -795,43 +619,33 @@
       });
     });
 
-    let plateIdx = 0;
-    const setCounter = idx => {
-      plateIdx = Math.max(0, Math.min(plates.length - 1, idx));
-      if (stripCounter) {
-        stripCounter.textContent = `${String(plateIdx + 1).padStart(2, '0')} / ${String(plates.length).padStart(2, '0')}`;
-      }
-    };
-    stripPrev?.addEventListener('click', () => {
-      setCounter(plateIdx - 1);
-      if (stripSection?.classList.contains('is-pinned') && window.ScrollTrigger) {
-        const st = ScrollTrigger.getById('hall-filmstrip');
-        if (st) {
-          const y = st.start + (st.end - st.start) * (plateIdx / Math.max(1, plates.length - 1));
-          if (lenis) lenis.scrollTo(y, { duration: 0.7 });
-          else window.scrollTo({ top: y, behavior: 'smooth' });
-          return;
+    if (stripViewport && stripCounter && stripPrev && stripNext && plates.length) {
+      const format = value => String(value).padStart(2, '0');
+      const updateStrip = () => {
+        const bounds = stripViewport.getBoundingClientRect();
+        const visible = plates.flatMap((plate, index) => {
+          const rect = plate.getBoundingClientRect();
+          const shown = Math.min(rect.right, bounds.right) - Math.max(rect.left, bounds.left);
+          return shown >= rect.width / 2 ? [index + 1] : [];
+        });
+        if (visible.length) {
+          const first = format(visible[0]);
+          const last = format(visible[visible.length - 1]);
+          stripCounter.textContent = `${first === last ? first : `${first}-${last}`} / ${format(plates.length)}`;
         }
-      }
-      if (stripViewport && plates[plateIdx]) {
-        stripViewport.scrollTo({ left: plates[plateIdx].offsetLeft - 32, behavior: 'smooth' });
-      }
-    });
-    stripNext?.addEventListener('click', () => {
-      setCounter(plateIdx + 1);
-      if (stripSection?.classList.contains('is-pinned') && window.ScrollTrigger) {
-        const st = ScrollTrigger.getById('hall-filmstrip');
-        if (st) {
-          const y = st.start + (st.end - st.start) * (plateIdx / Math.max(1, plates.length - 1));
-          if (lenis) lenis.scrollTo(y, { duration: 0.7 });
-          else window.scrollTo({ top: y, behavior: 'smooth' });
-          return;
-        }
-      }
-      if (stripViewport && plates[plateIdx]) {
-        stripViewport.scrollTo({ left: plates[plateIdx].offsetLeft - 32, behavior: 'smooth' });
-      }
-    });
+        stripPrev.disabled = stripViewport.scrollLeft < 2;
+        stripNext.disabled = stripViewport.scrollLeft + stripViewport.clientWidth >= stripViewport.scrollWidth - 2;
+      };
+      const shiftStrip = direction => stripViewport.scrollBy({
+        left: direction * stripViewport.clientWidth * 0.78,
+        behavior: prefersReduced ? 'instant' : 'smooth'
+      });
+      stripPrev.addEventListener('click', () => shiftStrip(-1));
+      stripNext.addEventListener('click', () => shiftStrip(1));
+      stripViewport.addEventListener('scroll', updateStrip, { passive: true });
+      window.addEventListener('resize', updateStrip, { passive: true });
+      updateStrip();
+    }
 
     if (!hasGSAP || prefersReduced) return;
 
@@ -869,7 +683,6 @@
       });
 
       gsap.utils.toArray('.reveal-shutter').forEach((fig, idx) => {
-        const image = fig.querySelector('img');
         gsap.from(fig, {
           clipPath: 'inset(0 0 12% 0 round 8px)',
           y: 24,
@@ -880,17 +693,6 @@
           clearProps: 'clipPath,transform,opacity',
           scrollTrigger: { trigger: fig, start: 'top 86%', once: true }
         });
-        if (image) {
-          gsap.fromTo(image,
-            { yPercent: -4, scale: 1.07 },
-            {
-              yPercent: 4,
-              scale: 1.07,
-              ease: 'none',
-              scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: 0.9 }
-            }
-          );
-        }
       });
 
       gsap.utils.toArray('.artisan-dossier, .editorial-quote, .studio-station').forEach(box => {
@@ -903,35 +705,6 @@
           scrollTrigger: { trigger: box, start: 'top 85%', once: true }
         });
       });
-    });
-
-    mm.add('(min-width: 1000px) and (prefers-reduced-motion: no-preference)', () => {
-      if (!stripSection || !stripTrack || !stripViewport) return;
-      const getDistance = () => Math.max(0, stripTrack.scrollWidth - window.innerWidth + 140);
-      stripSection.classList.add('is-pinned');
-
-      gsap.to(stripTrack, {
-        x: () => -getDistance(),
-        ease: 'none',
-        scrollTrigger: {
-          id: 'hall-filmstrip',
-          trigger: stripSection,
-          pin: true,
-          scrub: 1.0,
-          anticipatePin: 1,
-          start: 'top 100px',
-          end: () => `+=${Math.max(1100, getDistance())}`,
-          invalidateOnRefresh: true,
-          onUpdate: self => {
-            const idx = Math.round(self.progress * (plates.length - 1));
-            setCounter(idx);
-          }
-        }
-      });
-
-      return () => {
-        stripSection.classList.remove('is-pinned');
-      };
     });
 
     window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });

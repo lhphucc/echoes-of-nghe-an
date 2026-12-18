@@ -5,6 +5,9 @@
   const cacheAttrsEn = new Map();
   const englishTitle = document.title;
   const ATTR_VI = {
+  "Ways to explore the story": "Các cách khám phá bài",
+  "Field photograph from the Vinh Phú rehearsal": "Ảnh thực địa trong buổi tập tại Vinh Phú",
+  "Echoes of Nghệ An": "Âm vang Nghệ An",
   "Club members read printed lyrics around a wooden table in Vinh Phú.": "Hội viên Vinh Phú đọc lời hát in sẵn quanh bàn gỗ.",
   "Singers read printed lyrics beside tea and fruit": "Các hội viên đọc lời hát bên chén trà và đĩa trái cây",
   "Trần Văn Hồng reviews lyric sheets with club organizers during rehearsal.": "Ông Trần Văn Hồng xem lại các tờ lời hát cùng người tổ chức buổi tập.",
@@ -134,13 +137,20 @@
 };
 
   const VI = {
+    'cls.contour': 'Minh họa cách lên xuống giọng',
+    'fn.ambience': "Nhạc nền mở đầu là 20 giây trích từ bản nhạc đệm dùng trong phần karaoke của bài.",
+    'hero.guideSing': "Hát theo lời",
+    'hero.guideLearn': "Học một câu hát",
+    'hero.guideWatch': "Xem buổi tập",
+    'hero.practice': "Thử hát",
+    'hero.stop': "Tắt nhạc nền",
     'hero.rehearsalSheet': 'Lời hát in trên giấy',
     'sac.photo': 'Chuẩn bị bản lời trong buổi tập tại Vinh Phú.',
     'ui.openFilm': "Mở phim",
     'ui.photoHelp': "Bấm vào ảnh bất kỳ để xem lớn.",
-    'nav.poll': "Bình chọn",
-    'nav.song': "Hát theo",
-    'nav.film': "Phim",
+    'nav.poll': "Góc bạn đọc",
+    'nav.song': "Hát theo lời",
+    'nav.film': "Phóng sự",
     'nav.contents': "Mục lục",
     'doc.full': "Xem bản đầy đủ (6:03)",
     'doc.src': "Nguồn phim và bản đầy đủ",
@@ -167,27 +177,27 @@
     "ui.next": "Ảnh tiếp →",
 
     // Publication & Article Header
-    'nav.open': '<span>00</span> Mở đầu',
-    'nav.stakes': '<span>01</span> Thách thức',
-    'nav.hall': '<span>02</span> Hội trường',
-    'nav.method': '<span>03</span> Phương pháp',
-    'nav.practice': '<span>04</span> Thử hát',
-    'nav.work': '<span>05</span> Phía sau',
-    'nav.next': '<span>06</span> Thế hệ mới',
+    'nav.open': "Làn điệu",
+    'nav.stakes': "Người truyền dạy",
+    'nav.hall': "Phóng sự ảnh",
+    'nav.method': "Học một câu",
+    'nav.practice': "Thử hát",
+    'nav.work': "Duy trì câu lạc bộ",
+    'nav.next': "Ở trường học",
     'nav.notes': 'Ghi chép thực địa',
     'nav.backFeature': '← Quay lại bài báo',
     'badge.feature': 'Bài chuyên đề Nhìn lại',
     'meta.edited': 'Cập nhật lúc',
-    'meta.time': "18 Thg 12 2026 · 15:30 ICT",
+    'meta.time': "18 Thg 12 2026 · 16:04 ICT",
 
     // Hero
-    'hero.eyebrow': 'Phường Vinh Phú, Nghệ An · Di sản UNESCO 2014',
+    'hero.eyebrow': "Dân ca Ví, Giặm Nghệ Tĩnh",
     'hero.title': '<span class="title-line"><span>Âm vang</span></span><span class="title-line"><span lang="vi"><em>Nghệ An</em></span></span>',
-    'hero.sub': 'Cuộc giữ gìn thầm lặng cho <span lang="vi">Ví Giặm</span>',
-    'hero.sapo': "Ở câu lạc bộ dân ca phường Vinh Phú, phần lớn người hát đã qua tuổi trung niên. Ai sẽ học và hát tiếp những làn điệu ví, giặm?",
+    'hero.sub': "Một câu hát được truyền lại thế nào?",
+    'hero.sapo': "Vào một buổi tập ở Vinh Phú, nghe cách nghệ nhân truyền từng câu hát rồi thử cất giọng cùng họ.",
     'hero.listenKicker': "Bản thu tại hội trường Vinh Phú",
     'hero.listenLabel': "Nghe cả hội trường hòa giọng",
-    'hero.cta': "Bắt đầu đọc",
+    'hero.cta': "Khám phá câu chuyện",
     'hero.meta': '7 Bản thu thực địa · 30+ Ảnh tư liệu',
     'hero.c1': '<span>01</span> Hội trường tập hát Vinh Phú',
     'hero.c2': '<span>02</span> Nghệ nhân Trần Văn Hồng',
@@ -205,9 +215,9 @@
     'doc.caption': "Hình ảnh và âm thanh thực địa do nhóm ghi tại Vinh Phú và Thái Hòa",
 
     // Prologue
-    'pro.eyebrow': 'Mở đầu · Phòng tập hát',
-    'pro.title': 'Một căn phòng <em>đầy tiếng hát</em>',
-    'pro.lead': "Ở câu lạc bộ dân ca phường Vinh Phú, các hội viên ngồi quanh những dãy bàn gỗ, hát theo tờ lời in sẵn. Phần lớn đã qua tuổi trung niên. Buổi tập chỉ có vài gương mặt trẻ.",
+    'pro.eyebrow': "Vinh Phú · Nghệ An",
+    'pro.title': "Câu hát từ <em>đời thường</em>",
+    'pro.lead': "Ở câu lạc bộ Vinh Phú, người hát ngồi quanh bàn gỗ với tờ lời in sẵn. Hãy để ý người cất câu hát dẫn và cả phòng hòa giọng theo.",
     'pro.p2': "Ví và giặm bắt nguồn từ đời sống ở Nghệ An và Hà Tĩnh. Người dân cất tiếng hát trong lúc lao động hoặc khi ru con. <a href=\"https://ich.unesco.org/en/RL/vi-and-gim-folk-songs-of-ngh-tnh-01008\">UNESCO ghi danh di sản vào năm 2014</a>.",
     'pro.stat1': 'Năm UNESCO ghi danh Dân ca Ví, Giặm Nghệ Tĩnh (Quyết định 9.COM/10.46)',
     'pro.stat2num': 'Hơn 10 năm',
@@ -220,9 +230,9 @@
     'pro.f5': '<span class="fig-tag">HÌNH 05</span> Những hàng ghế dư xếp dọc tường cuối phòng lặng lẽ nhắc về khoảng trống thế hệ.',
 
     // Chapter 1: Stakes
-    'stk.eyebrow': 'Chương 01 · Thách thức',
-    'stk.title': 'Chạm tới thế hệ <em>trẻ hôm nay</em>',
-    'stk.intro': "Với các hội viên, Ví Giặm là một phần ký ức quê nhà. Với người trẻ, khó khăn đầu tiên là tìm được nơi để nghe và học hát.",
+    'stk.eyebrow': "Người truyền dạy",
+    'stk.title': "Ai đang <em>giữ câu hát?</em>",
+    'stk.intro': "Gặp hai nghệ nhân đưa Ví Giặm đến câu lạc bộ, trường học và đơn vị bộ đội.",
     'huy.kicker': 'Quân nhân chuyên nghiệp &amp; Bảo tồn · Sinh năm 1974, Đô Lương, Nghệ An',
     'huy.role': 'Thiếu tá QNCN, Nghệ nhân Ưu tú',
     'huy.bio': "Ông Huy lớn lên cùng lời ru của mẹ và bà. Ngoài giờ công tác, ông truyền dạy ví, giặm tại thôn xóm, câu lạc bộ và các đơn vị bộ đội.",
@@ -250,9 +260,9 @@
     'lrn.f10': '<span class="fig-tag">HÌNH 10</span> Nhóm phóng viên sinh viên chụp cùng Thiếu tá QNCN, Nghệ nhân Ưu tú Lê Tiến Huy sau buổi phỏng vấn.',
 
     // Filmstrip
-    'film.eyebrow': 'Phóng sự ảnh · Phường Vinh Phú',
+    'film.eyebrow': "Phóng sự ảnh · Vinh Phú",
     'film.title': 'Bên trong hội trường <em>tập hát</em>',
-    'film.intro': 'Cuộn qua mười hai khoảnh khắc thực địa trong buổi sinh hoạt, từ lúc phát giấy in lời đến lúc uốn nắn từng chữ và đồng thanh cuối buổi.',
+    'film.intro': "Xem 12 khoảnh khắc trong buổi tập. Bấm vào ảnh bất kỳ để xem lớn.",
     'p1': '<span class="plate-idx">ẢNH 01</span> Cả phòng tập hợp đông đủ sau giờ làm, hướng lên phía nghệ nhân dẫn.',
     'p2': '<span class="plate-idx">ẢNH 02</span> Bắt nhịp và điều tiết hơi thở dọc ba dãy bàn gỗ dài.',
     'p3': '<span class="plate-idx">ẢNH 03</span> Nghệ nhân Trần Văn Hồng hát dẫn câu ví mở đầu trước khi cả phòng hòa giọng.',
@@ -267,7 +277,7 @@
     'p12': '<span class="plate-idx">ẢNH 12</span> Cử chỉ tay dẫn nhịp hòa quyện hơi thở giữa người dẫn và dàn đồng ca.',
 
     // Chapter 2: Classroom
-    'cls.eyebrow': 'Chương 02 · Bên trong lớp học',
+    'cls.eyebrow': "Trong buổi học hát",
     'cls.title': 'Ba bước để thành <em>một câu hát</em>',
     'cls.intro': "Ở Vinh Phú, người học tìm hiểu câu chuyện trong lời ca, tập từng cách nhấn giọng rồi hát cùng nhau.",
     'tab1.t': 'Hiểu câu chuyện trước',
@@ -298,7 +308,7 @@
     'meth.sh2': '<span class="fig-tag">BẢN IN 02</span> Trang lời tập hát ngày 18/9/2024 chuyền tay nhau dọc bàn.',
 
     // Interactive Studio
-    'prc.eyebrow': 'Phòng thực hành · Tương tác',
+    'prc.eyebrow': "Phòng luyện hát",
     'prc.title': 'Hòa giọng cùng <em>phòng tập</em>',
     'prc.intro': "Nghe câu hát dẫn, hát cùng dàn đồng ca rồi ghi lại tối đa 30 giây giọng của bạn.",
     'st1.idx': 'Trạm 01',
@@ -307,12 +317,12 @@
     'st1.s1': 'Soạn lời: Nghệ nhân Ưu tú Trần Văn Hồng · 0:18',
     'st1.gloss': 'Hãy để ý cách chữ <span lang="vi">“ơ”</span> đóng vai trò cầu nối hơi thở, giúp giọng hát đủ không gian vút lên và thả xuống đúng thanh điệu.',
     'st1.t2': 'Hát đồng thanh - Hòa nhịp cùng CLB Vinh Phú',
-    'st1.s2': 'Bản thu tập thể đồng thanh · 0:18',
-    'st1.viz': 'Đường biên độ hòa thanh chuyển động theo tiếng hát dàn đồng ca',
+    'st1.s2': 'Buổi tập Vinh Phú · 0:18',
+    'st1.viz': 'Dạng sóng từ bản thu tại buổi tập',
     'st2.idx': 'Trạm 02',
     'st2.h': 'Tự thu âm câu hát của bạn',
-    'st2.lead': 'Bấm Ghi âm, bật bản thu đồng thanh bên cạnh (khuyên dùng tai nghe để giữ bản thu sạch) và thử giữ chuẩn chỗ đệm hơi <span lang="vi">“ơ”</span>. Ghi tối đa 30 giây.',
-    'st2.priv': 'Bản ghi âm chỉ lưu cục bộ trong tab trình duyệt này cho đến khi bạn bấm Lưu âm thanh.',
+    'st2.lead': 'Đeo tai nghe, bật bản đồng ca và thu tối đa 30 giây. Thử ngân tiếng <span lang="vi">“ơ”</span> cùng cả phòng.',
+    'st2.priv': 'Bản thu nằm trong tab này. Bấm Lưu âm thanh nếu bạn muốn giữ lại.',
     'st2.rec': 'Bắt đầu ghi âm',
     'st2.save': '<svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14m-6-6 6 6 6-6"/></svg> Lưu âm thanh',
     'st2.discard': 'Xóa bản thu',
@@ -321,8 +331,8 @@
     'stu.p3': 'Lời dẫn chuyện bên bục micro trước lúc cất giọng.',
 
     // Chapter 3: Behind the Curtain
-    'sac.eyebrow': 'Chương 03 · Phía sau sân khấu',
-    'sac.title': 'Những hy sinh <em>thầm lặng</em>',
+    'sac.eyebrow': "Buổi tập và kinh phí",
+    'sac.title': "Để câu hát <em>còn vang</em>",
     'sac.p1': "Trước mỗi buổi diễn, có người phải xếp lịch tập, chuẩn bị bản lời và lo chi phí đi lại.",
     'sac.p2': "Ông Huy đi dạy ngoài giờ công tác. Ông kể có tháng trợ cấp nghệ nhân chỉ vừa đủ tiền xăng.",
     'sac.quote': "<p>“Thời gian công tác bận rộn nên rất hạn chế, mà kinh phí đi lại và tổ chức sinh hoạt lại là trở ngại lớn. Phần nhiều chúng tôi tự bỏ sức mình và gia đình hỗ trợ thêm.”</p><footer> - Nghệ nhân Ưu tú Lê Tiến Huy</footer>",
@@ -335,7 +345,7 @@
     'sac.f13': '<span class="fig-tag">HÌNH 13</span> Lắng nghe tỉ mỉ từng thanh sắc trong buổi tập ban ngày.',
 
     // Chapter 4: Next Verse & Thai Hoa
-    'nxt.eyebrow': 'Chương 04 · Câu hát tiếp theo',
+    'nxt.eyebrow': "Trao câu hát cho thế hệ trẻ",
     'nxt.title': 'Ai sẽ hát tiếp <em>những câu sau?</em>',
     'nxt.intro': "Tại Trường Tiểu học Thái Hòa, Ví Giặm đến với những em có thể chưa từng dự buổi tập ở Vinh Phú.",
     'sch.tag': 'Hoạt động truyền dạy học đường · Trường Tiểu học Thái Hòa',
@@ -356,18 +366,18 @@
     'cls.coda': 'Câu hát tiếp theo của Ví Giặm vẫn đang được viết tiếp.',
 
     // Spotify Full Song section
-    'sng.eyebrow': 'Trọn vẹn tác phẩm · Hát theo lời',
+    'sng.eyebrow': "Hát theo lời",
     'sng.intro': "Lời do Nghệ nhân Ưu tú <strong>Trần Văn Hồng</strong> soạn. Bạn có thể theo lời cùng bản thu gốc, hát với nhạc đệm hoặc lặp từng câu để luyện tập.",
 
     // Poll & Footer
     'pol.eyebrow': 'Ý kiến bạn đọc',
     'pol.title': 'Câu hát tiếp theo nên bắt đầu <em>từ đâu?</em>',
-    'pol.intro': 'Sau khi nghe các bản thu từ phường Vinh Phú và nhìn cách nghệ nhân đưa làn điệu vào lớp học, theo bạn hướng tiếp cận nào giúp Ví Giặm chạm tới nhiều người trẻ nhất?',
+    'pol.intro': "Bạn sẽ bắt đầu từ đâu để nhiều bạn trẻ được nghe và học Ví Giặm?",
     'pol.leg': 'Điều gì giúp nhiều bạn trẻ biết và yêu Ví Giặm hơn?',
     'pol.o1': 'Đưa câu lạc bộ dân ca vào trường học và sinh hoạt thanh thiếu niên',
     'pol.o2': 'Mở rộng các buổi tập cộng đồng cởi mở chào đón người mới học',
     'pol.o3': 'Kể chuyện hiện đại qua bản thu dễ nghe và phim tài liệu ngắn',
-    'pol.btn': 'Gửi bình chọn',
+    'pol.btn': "Lưu lựa chọn",
     'pol.note': 'Lưu cục bộ trên trình duyệt của bạn.',
     'pol.r1': 'Trường học &amp; thanh thiếu niên',
     'pol.r2': 'Buổi tập cộng đồng',
@@ -502,8 +512,6 @@
   "[data-poll] legend": "pol.leg",
   ".poll-submit": "pol.btn",
   ".poll-note": "pol.note",
-  ".poll-hint": "pol.hint",
-  ".story-end [data-reprise]": "end.rep",
   ".story-end a[href=\"field-notes.html\"]": "end.notes",
   ".story-end a:last-child": "end.top",
   ".site-foot p": "ft.sub",
@@ -518,7 +526,6 @@
   ".sacrifices-strip figure:nth-child(1) figcaption": "sac.f11",
   ".school-mosaic figure:nth-child(1) figcaption": "sch.f14",
   ".poll-choice:nth-of-type(1) span": "pol.o1",
-  ".result-row:nth-child(1) .result-label span": "pol.r1",
   "#tab-step-2 strong": "tab2.t",
   "#tab-step-2 small": "tab2.s",
   "#panel-step-2 .media-caption": "s2.cap",
@@ -529,7 +536,6 @@
   ".sacrifices-strip figure:nth-child(2) figcaption": "sac.f12",
   ".school-mosaic figure:nth-child(2) figcaption": "sch.f15",
   ".poll-choice:nth-of-type(2) span": "pol.o2",
-  ".result-row:nth-child(2) .result-label span": "pol.r2",
   "#tab-step-3 strong": "tab3.t",
   "#tab-step-3 small": "tab3.s",
   "#panel-step-3 .media-caption": "s3.cap",
@@ -540,7 +546,6 @@
   ".sacrifices-strip figure:nth-child(3) figcaption": "sac.f13",
   ".school-mosaic figure:nth-child(3) figcaption": "sch.f16",
   ".poll-choice:nth-of-type(3) span": "pol.o3",
-  ".result-row:nth-child(3) .result-label span": "pol.r3",
   "#panel-step-1 .callout-label": "s1.boxLabel",
   "#panel-step-1 .field-callout p": "s1.boxP",
   ".secondary-clip-row > span": "s3.wide"
@@ -584,7 +589,7 @@
     try { localStorage.setItem(STORE_KEY, current); } catch (_) {}
     document.documentElement.lang = current;
     document.title = current === 'vi'
-      ? (document.body.classList.contains('notes-page') ? 'Ghi chép thực địa & Nguồn tư liệu | Under the Radar' : 'Âm vang Nghệ An: Cuộc giữ gìn thầm lặng cho Ví Giặm | Under the Radar')
+      ? (document.body.classList.contains('notes-page') ? 'Ghi chép thực địa & Nguồn tư liệu | Under the Radar' : 'Âm vang Nghệ An: Một câu hát được truyền lại thế nào? | Under the Radar')
       : englishTitle;
 
     document.querySelectorAll('[data-t]').forEach(el => {
