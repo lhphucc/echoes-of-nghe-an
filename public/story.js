@@ -133,14 +133,12 @@
     audio.addEventListener('playing', () => {
       started = true;
       stop.hidden = false;
-      document.querySelector('.hero')?.classList.add('ambience-playing');
     });
     const hideStop = () => {
       if (document.activeElement === stop) {
         document.querySelector('.chapter-menu summary')?.focus({ preventScroll: true });
       }
       stop.hidden = true;
-      document.querySelector('.hero')?.classList.remove('ambience-playing');
     };
     audio.addEventListener('pause', hideStop);
     audio.addEventListener('ended', hideStop);
@@ -614,7 +612,7 @@
         if (!target) return;
         if (lenis) {
           e.preventDefault();
-          lenis.scrollTo(target, { offset: -102, duration: 1.0 });
+          lenis.scrollTo(target, { duration: 1.0 });
         }
       });
     });
@@ -653,22 +651,21 @@
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('.hero-copy > *', {
-        y: 24,
+        y: 12,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.08,
+        duration: 0.52,
+        stagger: 0.05,
         ease: 'power3.out',
         clearProps: 'transform,opacity'
       });
       gsap.from('.hero-card', {
-        y: 34,
-        scale: 0.96,
+        y: 10,
         opacity: 0,
-        duration: 0.95,
-        stagger: 0.1,
-        delay: 0.15,
+        duration: 0.6,
+        stagger: 0.08,
+        delay: 0.08,
         ease: 'power3.out',
-        clearProps: 'opacity,scale'
+        clearProps: 'transform,opacity'
       });
 
       gsap.utils.toArray('section .section-heading').forEach(heading => {
@@ -684,13 +681,12 @@
 
       gsap.utils.toArray('.reveal-shutter').forEach((fig, idx) => {
         gsap.from(fig, {
-          clipPath: 'inset(0 0 12% 0 round 8px)',
-          y: 24,
+          y: 10,
           opacity: 0,
-          duration: 0.85,
-          delay: (idx % 4) * 0.06,
+          duration: 0.5,
+          delay: (idx % 4) * 0.035,
           ease: 'power3.out',
-          clearProps: 'clipPath,transform,opacity',
+          clearProps: 'transform,opacity',
           scrollTrigger: { trigger: fig, start: 'top 86%', once: true }
         });
       });

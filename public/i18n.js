@@ -188,7 +188,7 @@
     'nav.backFeature': '← Quay lại bài báo',
     'badge.feature': 'Bài chuyên đề Nhìn lại',
     'meta.edited': 'Cập nhật lúc',
-    'meta.time': '18 Thg 12 2026 · 16:18 ICT',
+    'meta.time': '18 Thg 12 2026 · 16:35 ICT',
 
     // Hero
     'hero.eyebrow': "Dân ca Ví, Giặm Nghệ Tĩnh",
