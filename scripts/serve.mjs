@@ -1,4 +1,7 @@
 import { createServer } from 'node:http';
+import { Readable } from 'node:stream';
+import { createReaderHandler } from '../api/reader.mjs';
+import { createLocalReaderStore } from './local-reader-store.mjs';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { resolve, extname, sep, join } from 'node:path';
@@ -6,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL(process.argv[2] === 'dist' ? '../dist' : '../public', import.meta.url));
 const port = Number(process.argv[3] || process.env.PORT || 5173);
+const readerPath = process.env.READER_DEV_DB || fileURLToPath(new URL('../.reader.sqlite', import.meta.url));
+const handleReader = createReaderHandler(createLocalReaderStore(readerPath), { secure: false, secret: 'local-preview' });
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg',
@@ -13,9 +18,20 @@ const types = {
 };
 
 createServer(async (request, response) => {
-  if (!['GET', 'HEAD'].includes(request.method)) return response.writeHead(405).end();
   try {
-    const url = new URL(request.url, 'http://localhost');
+    const url = new URL(request.url, 'http://' + request.headers.host);
+    if (url.pathname === '/api/reader') {
+      const method = request.method;
+      const init = { method, headers: request.headers };
+      if (method !== 'GET' && method !== 'HEAD') {
+        init.body = Readable.toWeb(request);
+        init.duplex = 'half';
+      }
+      const result = await handleReader(new Request(url, init));
+      response.writeHead(result.status, Object.fromEntries(result.headers));
+      return response.end(await result.text());
+    }
+    if (!['GET', 'HEAD'].includes(request.method)) return response.writeHead(405).end();
     const pathname = decodeURIComponent(url.pathname);
     let file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
     if (!file.startsWith(root + sep)) return response.writeHead(404).end('Page unavailable.');

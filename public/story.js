@@ -497,37 +497,6 @@
   }
   setupRecorder();
 
-  function setupPoll() {
-    const form = document.querySelector('[data-poll]');
-    if (!form) return;
-    const status = form.querySelector('.poll-status');
-    const storeKey = 'echoes_nghe_an_poll_v2';
-    const options = [...form.querySelectorAll('input[name="choice"]')];
-    const showSaved = () => setLocalText(status, 'Your choice is saved on this device.', 'Lựa chọn của bạn đã được lưu trên thiết bị này.');
-
-    form.hidden = false;
-    try {
-      const saved = options.find(input => input.value === localStorage.getItem(storeKey));
-      if (saved) {
-        saved.checked = true;
-        showSaved();
-      }
-    } catch {}
-
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const checked = options.find(input => input.checked);
-      if (!checked) return;
-      try {
-        localStorage.setItem(storeKey, checked.value);
-        showSaved();
-      } catch {
-        setLocalText(status, 'Storage is unavailable in this browser.', 'Trình duyệt hiện không cho lưu lựa chọn.');
-      }
-    });
-  }
-  setupPoll();
-
   /* -------------------- Accessible Fullscreen Photo Lightbox -------------------- */
   function setupLightbox() {
     const dialog = document.querySelector('dialog.lightbox');

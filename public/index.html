@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#fff8ea">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Echoes of Nghệ An: How a Folk Song Is Passed On">
-  <meta property="article:modified_time" content="2026-12-18T16:35:00+07:00">
+  <meta property="article:modified_time" content="2026-12-18T16:48:00+07:00">
   <meta property="og:description" content="Hear how Ví and Giặm folk songs are passed on at rehearsals and in schools, and learn to sing along.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/under-the-radar-logo.png" type="image/png">
@@ -22,6 +22,7 @@
   <script defer src="vendor/lenis.min.js"></script>
   <script defer src="i18n.js"></script>
   <script defer src="story.js"></script>
+  <script defer src="reader.js"></script>
 </head>
 <body id="top" class="feature-page">
   <a class="skip" href="#main">Skip to main story</a>
@@ -70,7 +71,7 @@
           <a href="#stakes" data-t="nav.stakes">The people</a>
           <a href="#sacrifices" data-t="nav.work">Keeping the club going</a>
           <a href="#next-verse" data-t="nav.next">In schools</a>
-          <a href="#poll" data-t="nav.poll">Your choice</a>
+          <a href="#poll" data-t="nav.poll">Reader response</a>
         </div>
       </details>
       <div class="head-end">
@@ -89,7 +90,7 @@
         <p class="last-edited" aria-label="Last edited timestamp">
           <span class="dot-live" aria-hidden="true"></span>
           <span data-t="meta.edited">Last edited</span>
-          <time datetime="2026-12-18T16:35:00+07:00" data-t="meta.time">18 Dec 2026 · 16:35 ICT</time>
+          <time datetime="2026-12-18T16:48:00+07:00" data-t="meta.time">18 Dec 2026 · 16:48 ICT</time>
         </p>
       </div>
     </div>
@@ -721,46 +722,119 @@
         </div>
       </section>
 
-      <section class="reader poll-surface section-space" id="poll" aria-labelledby="poll-title">
-        <div class="wrap poll-grid">
-          <div class="poll-intro">
-            <p class="eyebrow">Reader Response</p>
-            <h2 id="poll-title" class="section-heading">Where should the <em>next verse</em> begin?</h2>
-            <p>Choose where you would start to help more young people hear and learn Ví and Giặm.</p>
-          </div>
-          <div class="poll-panel">
-            <form data-poll hidden>
-              <fieldset>
-                <legend>What would help more young people discover Ví Giặm?</legend>
-                <label class="poll-choice"><input required type="radio" name="choice" value="schools"><span>Integrating folk clubs into schools and youth programs</span></label>
-                <label class="poll-choice"><input type="radio" name="choice" value="community"><span>Opening interactive community rehearsals welcoming beginners</span></label>
-                <label class="poll-choice"><input type="radio" name="choice" value="online"><span>Modern storytelling through accessible recordings &amp; short films</span></label>
-              </fieldset>
-              <div class="poll-actions">
-                <button type="submit" class="poll-submit">Save your choice</button>
-                <span class="poll-note">Saved locally in your browser.</span>
+      <section class="reader section-space" id="poll" aria-labelledby="poll-title" data-reader>
+        <div class="wrap">
+          <header class="poll-intro">
+            <p class="eyebrow" data-t="pol.eyebrow">Reader response</p>
+            <h2 id="poll-title" class="section-heading" data-t="pol.title">Where should the <em>next verse</em> begin?</h2>
+            <p data-t="pol.intro">Choose where you would start to help more young people hear and learn Ví and Giặm.</p>
+          </header>
+          <p class="reader-status reader-load" data-status="reader" role="status"></p>
+          <button class="reader-text-button" type="button" data-reader-retry data-t="reader.retry" hidden>Try again</button>
+          <noscript><p>Enable JavaScript to read comments and take part in the poll. · Bật JavaScript để đọc bình luận và tham gia bình chọn.</p></noscript>
+
+          <div class="reader-grid">
+            <section class="reader-discussion" id="comments" aria-labelledby="comments-title">
+              <header class="reader-heading">
+                <h3 id="comments-title" data-t="reader.comments">Join the conversation</h3>
+                <span data-comment-total></span>
+              </header>
+              <p class="reader-invitation" data-t="reader.prompt">Have you heard Ví Giặm in your family, school or neighbourhood? Share a memory or an idea for keeping the songs alive.</p>
+              <form class="reader-form" data-comment-form aria-describedby="reader-guidelines">
+                <fieldset disabled>
+                  <legend class="reader-sr" data-t="reader.write">Write a comment</legend>
+                  <label for="reader-name" data-t="reader.name">Display name</label>
+                  <input id="reader-name" name="name" type="text" maxlength="50" required>
+                  <label for="reader-body" data-t="reader.message">Your comment</label>
+                  <textarea id="reader-body" name="body" rows="4" minlength="5" maxlength="800" required></textarea>
+                  <div hidden aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+                  <p class="reader-help" id="reader-guidelines" data-t="reader.rules">Comments appear publicly under your display name. Keep the discussion respectful and leave out personal contact details. Up to 800 characters.</p>
+                  <button type="submit" class="reader-button" data-t="reader.post">Post comment</button>
+                </fieldset>
+                <p class="reader-status" data-status="comment" role="status" hidden></p>
+              </form>
+              <p class="reader-empty" data-comments-empty hidden></p>
+              <ol class="reader-comments" data-comments></ol>
+              <button class="reader-text-button" type="button" data-comments-more data-t="reader.more" hidden>Load older comments</button>
+            </section>
+
+            <section class="reader-poll" aria-labelledby="vote-title">
+              <header class="reader-heading">
+                <h3 id="vote-title" data-t="reader.vote">Reader poll</h3>
+              </header>
+              <form class="reader-form" data-poll>
+                <fieldset disabled>
+                  <legend data-t="pol.leg">What would help more young people discover Ví Giặm?</legend>
+                  <label class="poll-choice"><input required type="radio" name="choice" value="schools"><span data-t="pol.o1">Integrating folk clubs into schools and youth programs</span></label>
+                  <label class="poll-choice"><input type="radio" name="choice" value="community"><span data-t="pol.o2">Opening interactive community rehearsals welcoming beginners</span></label>
+                  <label class="poll-choice"><input type="radio" name="choice" value="online"><span data-t="pol.o3">Modern storytelling through accessible recordings &amp; short films</span></label>
+                  <button type="submit" class="reader-button" data-t="pol.btn">Submit vote</button>
+                </fieldset>
+                <p class="reader-help" data-t="pol.note">One vote per browser. You can change your choice.</p>
+                <p class="reader-status" data-status="vote" role="status" hidden></p>
+              </form>
+              <div class="poll-results" data-poll-results hidden>
+                <div class="reader-heading"><h4 data-t="reader.results">Results</h4><span data-vote-total aria-live="polite"></span></div>
+                <ul>
+                  <li data-result><span data-t="pol.r1">Schools &amp; youth programs</span><span class="result-percent"></span><span class="result-track" aria-hidden="true"><span class="result-fill"></span></span></li>
+                  <li data-result><span data-t="pol.r2">Community rehearsals</span><span class="result-percent"></span><span class="result-track" aria-hidden="true"><span class="result-fill"></span></span></li>
+                  <li data-result><span data-t="pol.r3">Recordings &amp; short films</span><span class="result-percent"></span><span class="result-track" aria-hidden="true"><span class="result-fill"></span></span></li>
+                </ul>
               </div>
-              <p class="poll-status" role="status"></p>
-            </form>
-            <noscript><p>Enable JavaScript to save a choice.</p></noscript>
+            </section>
           </div>
-        </div>
-        <div class="wrap story-end">
-          <a href="field-notes.html">Read full interview transcripts &amp; film outline →</a>
-          <a href="#top">↑ Back to top</a>
         </div>
       </section>
     </article>
   </main>
 
   <footer class="site-foot">
-    <div class="wrap footer-inner">
-      <a class="brand" href="#top">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-5 3 10 3-14 3 17 2-8h4"/></svg>
-        <span>Under the Radar</span>
-      </a>
-      <p>Echoes of Nghệ An · Multimedia Feature · Nghệ An, Vietnam</p>
-      <a href="field-notes.html">Field notes &amp; sources ↗</a>
+    <div class="wrap">
+      <div class="footer-mast">
+        <a class="footer-name" href="https://class6group11term127.wixsite.com/main" lang="en">Under the Radar</a>
+        <a class="footer-top" href="#top" data-t="end.top">↑ Back to top</a>
+      </div>
+      <nav class="footer-index" aria-label="Publication and story links">
+        <div>
+          <h2 data-t="ft.story">Inside the story</h2>
+          <ul>
+            <li><a href="#prologue" data-t="nav.open">The tradition</a></li>
+            <li><a href="#documentary" data-t="nav.film">Short film</a></li>
+            <li><a href="#classroom" data-t="nav.method">Learn a verse</a></li>
+            <li><a href="#sing-along" data-t="nav.song">Sing along</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-t="ft.reporting">Behind the reporting</h2>
+          <ul>
+            <li><a href="field-notes.html#interview" data-t="ft.interviews">Interview transcripts</a></li>
+            <li><a href="field-notes.html#sources" data-t="ft.sources">Sources &amp; references</a></li>
+            <li><a href="field-notes.html#media" data-t="ft.credits">Reporting team &amp; media credits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-t="ft.readers">For readers</h2>
+          <ul>
+            <li><a href="#comments" data-t="ft.discuss">Read or leave a comment</a></li>
+            <li><a href="#poll" data-t="ft.poll">Vote in the reader poll</a></li>
+            <li><a href="https://class6group11term127.wixsite.com/main#Newsletter%20Sign-Up" data-t="ft.subscribe">Subscribe to Under the Radar ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 data-t="ft.publication">From Under the Radar</h2>
+          <ul>
+            <li><a href="https://class6group11term127.wixsite.com/main/human-rights" data-t="ft.human">Human</a></li>
+            <li><a href="https://class6group11term127.wixsite.com/main/blank-1" data-t="ft.culture">Culture</a></li>
+            <li><a href="https://class6group11term127.wixsite.com/main/blank-2" data-t="ft.food">Food</a></li>
+            <li><a href="https://class6group11term127.wixsite.com/main/blank-3" data-t="ft.business">Business</a></li>
+            <li><a href="https://class6group11term127.wixsite.com/main/who-are-5-supervillain" data-t="ft.about">About the publication</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="footer-colophon">
+        <a class="footer-story" href="./" data-t="ft.title">Echoes of Nghệ An</a>
+        <p data-t="ft.sub">Multimedia feature · Nghệ An, Vietnam</p>
+      </div>
     </div>
   </footer>
 

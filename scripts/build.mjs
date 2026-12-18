@@ -9,6 +9,7 @@ const required = [
   'field-notes.html',
   'site.css',
   'story.js',
+  'reader.js',
   'assets/cover-1024.webp',
   'assets/fonts/editorial-fonts.css',
   'vendor/gsap.min.js',
@@ -19,7 +20,9 @@ const required = [
 for (const name of required) {
   await access(new URL(name, input));
 }
-execFileSync(process.execPath, ['--check', fileURLToPath(new URL('story.js', input))], { stdio: 'inherit' });
+for (const file of ['story.js', 'reader.js', '../api/reader.mjs', '../server/reader-store.mjs']) {
+  execFileSync(process.execPath, ['--check', fileURLToPath(new URL(file, input))], { stdio: 'inherit' });
+}
 await rm(output, { recursive: true, force: true });
 await cp(input, output, { recursive: true });
 console.log('Built the static feature, vendor runtime, and field notes in dist/.');
