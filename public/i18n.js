@@ -6,7 +6,7 @@
   const englishTitle = document.title;
   const ATTR_VI = {
   "Ways to explore the story": "Các cách khám phá bài",
-  "Field photograph from the Vinh Phú rehearsal": "Ảnh thực địa trong buổi tập tại Vinh Phú",
+  "Field photographs from Vinh Phú and Thái Hòa": "Ảnh thực địa tại Vinh Phú và Thái Hòa",
   "Echoes of Nghệ An": "Âm vang Nghệ An",
   "Club members read printed lyrics around a wooden table in Vinh Phú.": "Hội viên Vinh Phú đọc lời hát in sẵn quanh bàn gỗ.",
   "Singers read printed lyrics beside tea and fruit": "Các hội viên đọc lời hát bên chén trà và đĩa trái cây",
@@ -188,7 +188,7 @@
     'nav.backFeature': '← Quay lại bài báo',
     'badge.feature': 'Bài chuyên đề Nhìn lại',
     'meta.edited': 'Cập nhật lúc',
-    'meta.time': "18 Thg 12 2026 · 16:04 ICT",
+    'meta.time': '18 Thg 12 2026 · 16:18 ICT',
 
     // Hero
     'hero.eyebrow': "Dân ca Ví, Giặm Nghệ Tĩnh",
@@ -199,10 +199,10 @@
     'hero.listenLabel': "Nghe cả hội trường hòa giọng",
     'hero.cta': "Khám phá câu chuyện",
     'hero.meta': '7 Bản thu thực địa · 30+ Ảnh tư liệu',
-    'hero.c1': '<span>01</span> Hội trường tập hát Vinh Phú',
+    'hero.c1': 'Buổi tập tại Vinh Phú',
     'hero.c2': '<span>02</span> Nghệ nhân Trần Văn Hồng',
     'hero.c3': '<span>03</span> Nghệ nhân Lê Tiến Huy',
-    'hero.c4': '<span>04</span> Truyền dạy ở Tiểu học Thái Hòa',
+    'hero.c4': 'Hát ở Trường Tiểu học Thái Hòa',
     'idx.1': '<em>01</em><span>Thách thức: Hai nghệ nhân &amp; Giới trẻ</span>',
     'idx.2': '<em>02</em><span>Dải ảnh: 12 khoảnh khắc tại hội trường</span>',
     'idx.3': '<em>03</em><span>Lớp học: 3 bước truyền dạy &amp; luyến láy</span>',
