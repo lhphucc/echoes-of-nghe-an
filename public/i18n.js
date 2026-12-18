@@ -5,7 +5,8 @@
   const cacheAttrsEn = new Map();
   const englishTitle = document.title;
   const ATTR_VI = {
-  "Fingers follow the printed words at the Vinh Phú rehearsal.": "Ngón tay theo từng chữ in trên tờ lời ở buổi tập Vinh Phú.",
+  "Club members read printed lyrics around a wooden table in Vinh Phú.": "Hội viên Vinh Phú đọc lời hát in sẵn quanh bàn gỗ.",
+  "Singers read printed lyrics beside tea and fruit": "Các hội viên đọc lời hát bên chén trà và đĩa trái cây",
   "Trần Văn Hồng reviews lyric sheets with club organizers during rehearsal.": "Ông Trần Văn Hồng xem lại các tờ lời hát cùng người tổ chức buổi tập.",
   "Under the Radar site navigation": "Điều hướng trang Under the Radar",
   "Under the Radar - Invisible, yet Invincible. Home": "Under the Radar - Trang chủ",
@@ -70,7 +71,7 @@
   "Artisan Lê Tiến Huy smiling attentively during the daytime rehearsal session": "Nghệ nhân Lê Tiến Huy chăm chú mỉm cười trong buổi tập ban ngày",
   "Front row singers focused intently on lyric papers": "Các hội viên hàng đầu tập trung vào tờ lời hát",
   "Trần Văn Hồng sorting lyric sheets across the club table": "Trần Văn Hồng sắp xếp lời hát trên bàn câu lạc bộ",
-  "Close-up of hands holding a printed Ví Giặm lyric sheet": "Cận cảnh đôi tay cầm tờ lời Ví Giặm",
+  "A rehearsal leader with a microphone beside seated Ví Giặm singers": "Người dẫn cầm micro bên dãy bàn hội viên đang tập hát Ví Giặm",
   "Wide shot of the entire Vinh Phú club singing in unison": "Toàn cảnh câu lạc bộ Vinh Phú hát đồng thanh",
   "Trần Văn Hồng handing sheet papers to club singers across the table": "Trần Văn Hồng chuyền lời hát cho hội viên qua bàn",
   "Artisan Trần Văn Hồng singing intently into microphone beside club members": "Nghệ nhân Trần Văn Hồng hát vào micro bên các hội viên",
@@ -114,7 +115,7 @@
   "Plate 06 - Listening intently during practice, Lê Tiến Huy observes how newer voices shape each traditional inflection.": "Ảnh 06 - Chăm chú lắng nghe trong buổi tập, Lê Tiến Huy quan sát cách người mới học thể hiện từng luyến láy truyền thống.",
   "Plate 07 - Along the front bench, club elders follow printed sheets line by line without instrumental backing track.": "Ảnh 07 - Dọc bàn đầu, các hội viên cao tuổi theo từng dòng lời in, không có nhạc đệm.",
   "Plate 08 - Between takes, Trần Văn Hồng reviews loose lyric sheets with club organizers beside a glass teapot.": "Ảnh 08 - Giữa các lượt ghi hình, Trần Văn Hồng cùng người tổ chức xem lại tờ lời hát bên ấm trà thủy tinh.",
-  "Plate 09 - Fingers trace accented ‘ơ’ bridge syllables printed directly onto the verse sheet so learners know where to extend a breath.": "Ảnh 09 - Ngón tay chỉ chữ “ơ” đệm hơi in trong lời để người học biết chỗ kéo dài hơi thở.",
+  "Plate 09 - A rehearsal leader stands with a microphone while club members follow the printed lyrics.": "Ảnh 09 - Người dẫn đứng cầm micro trong khi các hội viên theo lời hát in sẵn.",
   "Plate 10 - By evening’s close, dozens of club singers fill the neighborhood hall in sustained unison.": "Ảnh 10 - Cuối buổi tối, hàng chục hội viên hòa giọng ngân vang khắp hội trường khu dân cư.",
   "Plate 11 - Artisan Trần Văn Hồng passes newly printed lyric copies directly across the front bench tea service.": "Ảnh 11 - Nghệ nhân Trần Văn Hồng chuyền tận tay những tờ lời mới in qua bàn trà hàng đầu.",
   "Plate 12 - Open-hand timing cues connect lead vocal phrasing with club elders in red velvet.": "Ảnh 12 - Cử chỉ bàn tay nối nhịp câu hát dẫn với dàn hội viên cao tuổi mặc áo nhung đỏ.",
@@ -260,7 +261,7 @@
     'p6': '<span class="plate-idx">ẢNH 06</span> Lắng nghe tinh tế từng thanh sắc phân biệt cái chất Ví Giặm thật.',
     'p7': '<span class="plate-idx">ẢNH 07</span> Ánh mắt chăm chú vào trang lời in, ghi nhớ cách ngân truyền khẩu không cần khuông nhạc.',
     'p8': '<span class="plate-idx">ẢNH 08</span> Sắp xếp thứ tự từng bài hát trên chồng giấy tập hát đặt cạnh ấm trà.',
-    'p9': '<span class="plate-idx">ẢNH 09</span> Những chữ “ơ” đánh dấu hơi đệm giữ nhịp truyền khẩu chính xác.',
+    'p9': '<span class="plate-idx">ẢNH 09</span> Người dẫn theo dõi các hội viên đang tập theo bản lời in sẵn.',
     'p10': '<span class="plate-idx">ẢNH 10</span> Toàn hội trường đồng thanh khi màn đêm buông xuống.',
     'p11': '<span class="plate-idx">ẢNH 11</span> Trao tận tay những trang lời mới in dọc dãy bàn gỗ.',
     'p12': '<span class="plate-idx">ẢNH 12</span> Cử chỉ tay dẫn nhịp hòa quyện hơi thở giữa người dẫn và dàn đồng ca.',
