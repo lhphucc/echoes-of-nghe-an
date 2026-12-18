@@ -83,8 +83,24 @@
   /* -------------------- Chapter Nav Active Location -------------------- */
   function setupChapterLinks() {
     const links = [...document.querySelectorAll('.desktop-nav a')];
-    if (!links.length || !window.IntersectionObserver) return;
+    if (!links.length) return;
+    const menu = document.querySelector('.chapter-menu');
+    if (menu) {
+      links.forEach(link => link.addEventListener('click', () => {
+        menu.open = false;
+        menu.querySelector('summary').focus({ preventScroll: true });
+      }));
+      document.addEventListener('click', event => {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+      menu.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !menu.open) return;
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      });
+    }
     const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    if (!window.IntersectionObserver) return;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -247,7 +263,7 @@
     let rafId = 0;
     function tick() {
       const playing = !audio.paused && !audio.ended;
-      const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 14;
+      const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 20;
       const ratio = Math.min(1, audio.currentTime / total);
       audioEnergyBoost = playing ? 0.9 : Math.max(0, audioEnergyBoost * 0.9);
       drawSpectrum(playing, ratio);
@@ -259,7 +275,7 @@
     }
 
     function syncTime() {
-      const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 14;
+      const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 20;
       scrubber.disabled = false;
       scrubber.max = String(total);
       scrubber.value = String(audio.currentTime);
@@ -272,7 +288,7 @@
       button.setAttribute('aria-pressed', String(playing));
       button.setAttribute('aria-label', window.getEchoesLang?.() === 'vi' ? (playing ? 'Tạm dừng bản thu Ví Giặm mở đầu' : 'Phát bản thu Ví Giặm mở đầu') : (playing ? 'Pause opening Ví Giặm recording' : 'Play opening Ví Giặm recording'));
       if (playing && !rafId) rafId = requestAnimationFrame(tick);
-      if (!playing) drawSpectrum(false, audio.currentTime / (audio.duration || 14));
+      if (!playing) drawSpectrum(false, audio.currentTime / (audio.duration || 20));
     }
 
     button.addEventListener('click', () => {
@@ -296,6 +312,11 @@
     audio.addEventListener('ended', syncPlayState);
     document.addEventListener('echoes:lang', syncPlayState);
     drawSpectrum(false, 0);
+
+    // Browsers may block audible autoplay. The same play button remains available.
+    if (!document.hidden && window.scrollY < 80 && (!location.hash || location.hash === '#top')) {
+      audio.play().catch(() => {});
+    }
   }
   setupHeroPlayer();
 
